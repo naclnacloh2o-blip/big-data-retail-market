@@ -1,0 +1,42 @@
+# Danh mục các nguồn thu thập chính đang chạy trong data/<source>/<YYYY-MM-DD>/daily.sqlite3
+# Phạm vi xử lý giao diện: smartphone (tầng Bronze giữ nguyên toàn bộ raw request để truy vết).
+
+markets:
+  # Múi giờ IANA chuẩn dùng trực tiếp trong Spark SQL to_date(from_utc_timestamp(ts_utc, timezone)) (BR-09)
+  VN: { currency: "VND", timezone: "Asia/Ho_Chi_Minh" }
+  US: { currency: "USD", timezone: "America/New_York" }
+  KR: { currency: "KRW", timezone: "Asia/Seoul" }
+
+active_sources:
+  - id: "cellphones"
+    market: "VN"
+    currency: "VND"
+    role: "retailer"
+  - id: "fptshop"
+    market: "VN"
+    currency: "VND"
+    role: "retailer"
+  - id: "hoangha"
+    market: "VN"
+    currency: "VND"
+    role: "retailer"
+  - id: "tiki"
+    market: "VN"
+    currency: "VND"
+    role: "marketplace"
+  - id: "samsung_us"
+    market: "US"
+    currency: "USD"
+    role: "brand_store"
+  - id: "samsung_kr"
+    market: "KR"
+    currency: "KRW"
+    role: "brand_store"
+  - id: "apple_us"
+    market: "US"
+    currency: "USD"
+    role: "brand_store"
+  - id: "apple_kr"
+    market: "KR"
+    currency: "KRW"
+    role: "brand_store"

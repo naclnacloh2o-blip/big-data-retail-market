@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retail-lakehouse"
+version = "0.1.0"
+description = "Hệ thống thu thập, lưu trữ (HDFS) và xử lý phân tán (PySpark) lịch sử giá điện thoại đa nguồn"
+readme = "README.md"
+# Khóa dòng Python 3.12.x để đồng bộ Driver/Worker giữa 2 máy Mac (tránh tự nhận Python 3.14 hệ thống)
+requires-python = ">=3.12,<3.13"
+
+# Danh mục thư viện tối giản - mỗi thư viện chỉ được dùng sau khi hiểu rõ & duyệt
+dependencies = [
+    "pyarrow>=18.0.0",     # Bước 2: Đọc/ghi định dạng bảng cột Parquet với schema tường minh
+    "lxml>=5.3.0",         # Bước 3: Dựng cây HTML và truy vấn XPath khoanh vùng bán hàng chính
+    "pyspark[sql,ml]==4.0.1",  # M3–M5: [sql] kéo pandas>=2.0.0 mà mapInArrow kiểm tra nội bộ; [ml] kéo numpy cho KMeans
+    "duckdb>=1.1.0",       # Bước 6: Engine SQL nhúng đọc bảng Gold Parquet cho Dashboard
+    "fastapi>=0.115.0",    # Bước 6: Web API nhẹ trả dữ liệu giá & biểu đồ
+    "uvicorn>=0.32.0",     # Bước 6: ASGI server chạy FastAPI
+    "jinja2>=3.1.4",       # Bước 6: Render giao diện HTML Dashboard
+    "pyyaml>=6.0.2",       # Đọc file cấu hình configs/*.yaml
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",       # Kiểm thử tự động tính đúng/sai trước mọi phép đo hiệu năng
+]
+delta = [
+    "delta-spark==4.0.1",  # EXP-02: Delta Lake 4.0.1 tương thích chuẩn Spark 4.0.1
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

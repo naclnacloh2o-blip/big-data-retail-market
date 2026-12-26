@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Cấu hình HDFS 3.4.1 theo mục 5.3 trong 05-MASTER-CONTEXT-FULL-DESIGN.md -->
+<configuration>
+  <!-- Thư mục bền lưu metadata NameNode (FsImage/EditLog) và block DataNode -->
+  <property>
+    <name>dfs.namenode.name.dir</name>
+    <value>file://${user.home}/hdfs_data/namenode</value>
+  </property>
+  <property>
+    <name>dfs.datanode.data.dir</name>
+    <value>file://${user.home}/hdfs_data/datanode</value>
+  </property>
+
+  <!-- Web UI NameNode lắng nghe mọi giao diện để sau này Windows 3 mở được http://mac1:9870 -->
+  <property>
+    <name>dfs.namenode.http-address</name>
+    <value>0.0.0.0:9870</value>
+  </property>
+
+  <!-- Block 128 MiB và 2 bản sao cho cụm 2 DataNode -->
+  <property>
+    <name>dfs.blocksize</name>
+    <value>134217728</value>
+  </property>
+  <property>
+    <name>dfs.replication</name>
+    <value>2</value>
+  </property>
+
+  <!-- Giao tiếp qua hostname quảng bá (chuẩn bị cho Tailscale MagicDNS / LAN 2 máy) -->
+  <property>
+    <name>dfs.client.use.datanode.hostname</name>
+    <value>true</value>
+  </property>
+  <property>
+    <name>dfs.datanode.use.datanode.hostname</name>
+    <value>true</value>
+  </property>
+
+  <!-- Ngưỡng heartbeat/stale cho demo chịu lỗi: dead = 2*10000 + 10*3*1000 = 50000 ms -->
+  <property>
+    <name>dfs.heartbeat.interval</name>
+    <value>3</value>
+  </property>
+  <property>
+    <name>dfs.namenode.heartbeat.recheck-interval</name>
+    <value>10000</value>
+  </property>
+  <property>
+    <name>dfs.namenode.stale.datanode.interval</name>
+    <value>30000</value>
+  </property>
+  <property>
+    <name>dfs.namenode.avoid.read.stale.datanode</name>
+    <value>true</value>
+  </property>
+
+  <!-- Pipeline 2 DataNode: không tìm DN thứ 3 khi ghi bị rớt 1 DN -->
+  <property>
+    <name>dfs.client.block.write.replace-datanode-on-failure.enable</name>
+    <value>true</value>
+  </property>
+  <property>
+    <name>dfs.client.block.write.replace-datanode-on-failure.policy</name>
+    <value>NEVER</value>
+  </property>
+</configuration>

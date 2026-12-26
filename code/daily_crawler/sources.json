@@ -1,0 +1,2382 @@
+{
+  "schema_version": 1,
+  "generated_from": "retail_market/data: previously successful local observations and request logs",
+  "sources": {
+    "apple_us": {
+      "market": "US",
+      "host": "www.apple.com",
+      "robots_url": "https://www.apple.com/robots.txt",
+      "urls": [
+        {
+          "url": "https://www.apple.com/shop/buy-iphone/iphone-16",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.apple.com/shop/buy-iphone/iphone-17",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.apple.com/shop/buy-iphone/iphone-17e",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.apple.com/shop/buy-iphone/iphone-18-pro",
+          "category": "smartphone"
+        }
+      ]
+    },
+    "apple_kr": {
+      "market": "KR",
+      "host": "www.apple.com",
+      "robots_url": "https://www.apple.com/robots.txt",
+      "urls": [
+        {
+          "url": "https://www.apple.com/kr/shop/buy-iphone/iphone-16",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.apple.com/kr/shop/buy-iphone/iphone-17",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.apple.com/kr/shop/buy-iphone/iphone-17e",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.apple.com/kr/shop/buy-iphone/iphone-18-pro",
+          "category": "smartphone"
+        }
+      ]
+    },
+    "cellphones": {
+      "market": "VN",
+      "host": "cellphones.com.vn",
+      "robots_url": "https://cellphones.com.vn/robots.txt",
+      "urls": [
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-honor-400-5g-12gb-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-honor-400-5g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-honor-400-lite-5g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-honor-400-pro-5g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-honor-600.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-honor-600s.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-honor-magic-v5.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-honor-x7d-5g-8gb-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-honor-x7d-8gb-128gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-honor-x7d.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-honor-x8d.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-honor-x9d-12gb-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-honor-x9d-8gb-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-honor-x9d.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-itel-p55-plus-8gb-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-itel-p55-plus.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-meizu-lucky-08-8gb-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-meizu-lucky-08.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-meizu-mblu-22-4gb-128gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-meizu-mblu-22-pro-6gb-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-meizu-mblu-22-pro-8gb-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-meizu-mblu-22-pro.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-meizu-mblu-22.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-meizu-mblu-note-21-pro.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-nubia-neo-3-4g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-nubia-neo-3-gt-12gb-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-nubia-neo-5-5g-8gb-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-nubia-neo-5-5g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-nubia-neo-5-gt-special-edition.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-nubia-neo-5-gt.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-nubia-neo-5-max-8gb-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-nubia-neo-5-max.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-oppo-a7-pro-5g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-oppo-find-x10-pro-max.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-oppo-find-x10.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-oppo-find-x8.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-oppo-find-x9-16gb-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-oppo-find-x9-pro.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-oppo-find-x9-ultra.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-oppo-find-x9.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-oppo-find-x9s.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-oppo-reno12-5g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-oppo-reno12-f.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-oppo-reno13f-4g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-oppo-reno13f-5g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-oppo-reno14-f.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-oppo-reno14.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-oppo-reno15-f.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-oppo-reno15.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-oppo-reno16-f.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-poco-f8-pro-5g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-a07-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-a07-5g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-a07.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-a08.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-a37.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-a57.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-s25-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-s25-plus-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-s25-plus.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-s25-ultra.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-s25.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-s26-12gb-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-s26-fe.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-s26-plus-12gb-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-s26-plus.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-s26-ultra.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-s26.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-flip-7-12gb-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-flip-7.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-flip-8.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-7-12gb-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-7.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-8-1tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-8-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-8-ultra-1tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-8-ultra-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-8-ultra.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-8.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-tecno-pova-curve-2-5g-8gb-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-tecno-pova-curve-2-5g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-tecno-spark-50.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-tecno-spark-go-3.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-15-12gb-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-15-ultra-1tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-15-ultra.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-15.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-15t-5g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-15t-pro-5g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-17t-pro-12gb-1tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-17t-pro.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-17t.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-poco-f9-ultra-16gb-1tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-poco-f9-ultra-16gb-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-poco-f9-ultra.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-poco-x8-pro-max-12gb-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-poco-x8-pro-max.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-redmi-note-14-5g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-redmi-note-14-pro-plus.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-redmi-note-14.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-redmi-note-15-5g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-redmi-note-15-pro-5g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-redmi-note-15-pro.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-redmi-note-15.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-redmi-note-17-5g-6gb-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-redmi-note-17-5g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-redmi-note-17-6gb-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-redmi-note-17-pro-12gb-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-redmi-note-17-pro-5g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-redmi-note-17-pro-8gb-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-redmi-note-17-pro-max-12gb-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-redmi-note-17-pro-max-5g.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-redmi-note-17-pro-max-8gb-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/dien-thoai-xiaomi-redmi-note-17.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-13-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-13-mini-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-13-mini-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-13-mini.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-13-pro-1tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-13-pro-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-13-pro-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-13-pro-max-1tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-13-pro-max-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-13-pro-max-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-13-pro-max.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-13-pro.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-13.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-14-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-14-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-14-plus-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-14-plus.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-14-pro-1tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-14-pro-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-14-pro-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-14-pro-max-1tb-non-cu-dep.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-14-pro-max-1tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-14-pro-max-256gb-cu-dep.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-14-pro-max-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-14-pro-max-512gb-cu-dep.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-14-pro-max-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-14-pro-max.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-14-pro.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-14.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-15-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-15-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-15-plus-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-15-plus-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-15-plus.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-15-pro-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-15-pro-max.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-15-pro.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-15.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-16-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-16-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-16-plus-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-16-plus-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-16-plus.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-16-pro-1tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-16-pro-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-16-pro-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-16-pro-max-1tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-16-pro-max-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-16-pro-max.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-16-pro.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-16.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-16e-128gb-free-sim.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-16e-256gb-free-sim.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-16e-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-16e-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-16e.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-17-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-17-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-17-pro-1tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-17-pro-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-17-pro-max-1tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-17-pro-max-2tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-17-pro-max-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-17-pro-max.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-17-pro.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-17e-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-17e.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-18-pro-1tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-18-pro-2tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-18-pro-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-18-pro-max-1tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-18-pro-max-2tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-18-pro-max-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-18-pro-max.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-18-pro.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-air-1tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-air-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-air-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-duo-1tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-duo-256gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-duo-2tb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/iphone-duo-512gb.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-acer-aspire-lite-14-al14-44p-r0sp.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-acer-aspire-lite-14-al14-57p-59hb.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-acer-gaming-aspire-7-a715-59g-59rd.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-acer-gaming-nitro-v-15-propanel-anv15-52-50va.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-acer-swift-air-14-sfa14-i31-52bv.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-acer-swift-air-14-sfa14-i31-55nr.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-asus-tuf-gaming-a15-fa506ncr-hn047w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-asus-tuf-gaming-a15-fa506ncr-hn097w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-asus-tuf-gaming-a15-fa506nfr-hn006w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-asus-tuf-gaming-a15-fa506nfr-hn075w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-asus-tuf-gaming-a17-fa706nfr-hx025w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-asus-tuf-gaming-f15-fx507zc4-hn095w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-asus-tuf-gaming-f16-fx607vj-rl034w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-asus-vivobook-14-x1404va-eb355w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-asus-vivobook-14-x1407ca-ly008w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-asus-vivobook-14-x1407ca-ly203w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-asus-vivobook-16-x1607ca-mb399w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-asus-vivobook-go-14-e1404fa-eb1941w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-asus-vivobook-s16-s3607ca-sh080w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-asus-vivobook-s16-s5608qa-mb354w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-asus-zenbook-s-14-ux5406aa-su348w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-dell-14-dc14250-dc4c5375w1.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-dell-14-dc14250-dc4c5386w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-gigabyte-eagle-gl6j-9ljr2vnf93sh.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-hp-14-em0023au-d0bg7pa.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-hp-omnibook-5-16-ag1068au-bz7t0pa-ryzen-ai-5.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-hp-omnibook-5-ai-16-af1048tu-bz7q9pa.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-hp-omnibook-x-flip-14-fm0088tu-bz7q2pa.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-hp-probook-4-g1i-16-bq5d8pt.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-hp-victus-15-fa2451tx-d17wppa.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-hp-victus-15-fa2731tx-b85lnpa.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-lenovo-ideapad-slim-3-14ahp10-83k9004rvn.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-lenovo-ideapad-slim-3-14iph11-83uq003nvn.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-lenovo-ideapad-slim-3-14iwc11-83rq002pvn.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-lenovo-legion-5-15irx10-83ly00hrvn.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-lenovo-loq-15irh11e-83y9003vvn.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-msi-cyborg-15-a13uc-2082vn.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-msi-katana-15-b13vek-2440vn.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-msi-modern-14-h1m-014vn.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/laptop-msi-modern-15-f1mg-1225vn.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-air-13-inch-m5-10-cpu-10-gpu-16gb-512gb-2026-sac-30w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-air-13-inch-m5-10-cpu-10-gpu-24gb-1tb-2026-sac-70w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-air-13-inch-m5-10-cpu-10-gpu-24gb-512gb-2026-sac-70w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-air-13-inch-m5-10-cpu-8-gpu-16gb-512gb-2026-sac-70w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-air-13-m5-10-cpu-10-gpu-16gb-1tb.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-air-13-m5-10-cpu-8-gpu-16gb-512gb.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-air-15-m5-10-cpu-10-gpu-16gb-1tb-sac-70w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-air-15-m5-10-cpu-10-gpu-16gb-1tb.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-air-15-m5-10-cpu-10-gpu-16gb-512gb-sac-70w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-air-15-m5-10-cpu-10-gpu-16gb-512gb.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-air-15-m5-10-cpu-10-gpu-24gb-512gb-sac-70w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-air-m2-2022-16gb.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-air-m2-2022.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-neo-13-a18-pro-6-cpu-5-gpu-8gb-256gb.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-neo-13-a18-pro-6-cpu-5-gpu-8gb-512gb.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-pro-14-inch-m5-pro-15cpu-16-gpu-24gb-1tb-2026-sac-96w.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-pro-14-inch-m5-pro-15cpu-16-gpu-48gb-1tb-2026.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-pro-14-m5-pro-15cpu-16-gpu-24gb-1tb.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-pro-14-m5-pro-15cpu-16-gpu-24gb-2tb.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://cellphones.com.vn/macbook-pro-16-m5-pro-18cpu-20-gpu-24gb-1tb.html",
+          "category": "laptop"
+        }
+      ]
+    },
+    "samsung_us": {
+      "market": "US",
+      "host": "www.samsung.com",
+      "robots_url": "https://www.samsung.com/robots.txt",
+      "urls": [
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-fe/buy/galaxy-s26-fe-128gb-unlocked-sku-sm-s741ulgaxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-fe/buy/galaxy-s26-fe-128gb-unlocked-sku-sm-s741uzkaxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-fe/buy/galaxy-s26-fe-128gb-unlocked-sku-sm-s741uzvaxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-fe/buy/galaxy-s26-fe-256gb-unlocked-sku-sm-s741ulgexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-fe/buy/galaxy-s26-fe-256gb-unlocked-sku-sm-s741uzkexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-fe/buy/galaxy-s26-fe-256gb-unlocked-sku-sm-s741uzvexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/galaxy-s26-plus-256gb-unlocked-sku-sm-s947ulbaxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/galaxy-s26-plus-256gb-unlocked-sku-sm-s947uzdaxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/galaxy-s26-plus-256gb-unlocked-sku-sm-s947uzkaxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/galaxy-s26-plus-256gb-unlocked-sku-sm-s947uzsaxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/galaxy-s26-plus-256gb-unlocked-sku-sm-s947uzvaxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/galaxy-s26-plus-256gb-unlocked-sku-sm-s947uzwaxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/galaxy-s26-plus-512gb-unlocked-sku-sm-s947ulbexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/galaxy-s26-plus-512gb-unlocked-sku-sm-s947uzdexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/galaxy-s26-plus-512gb-unlocked-sku-sm-s947uzkexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/galaxy-s26-plus-512gb-unlocked-sku-sm-s947uzsexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/galaxy-s26-plus-512gb-unlocked-sku-sm-s947uzvexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-plus/buy/galaxy-s26-plus-512gb-unlocked-sku-sm-s947uzwexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-1tb-unlocked-sku-sm-s948ulbfxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-1tb-unlocked-sku-sm-s948uzdfxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-1tb-unlocked-sku-sm-s948uzkfxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-1tb-unlocked-sku-sm-s948uzsfxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-1tb-unlocked-sku-sm-s948uzvfxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-1tb-unlocked-sku-sm-s948uzwfxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-256gb-unlocked-sku-sm-s948ulbaxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-256gb-unlocked-sku-sm-s948uzdaxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-256gb-unlocked-sku-sm-s948uzkaxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-256gb-unlocked-sku-sm-s948uzsaxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-256gb-unlocked-sku-sm-s948uzvaxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-256gb-unlocked-sku-sm-s948uzwaxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948ulbexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzdexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzkexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzsexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzvexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-512gb-unlocked-sku-sm-s948uzwexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/galaxy-s26-256gb-unlocked-sku-sm-s942ulbexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/galaxy-s26-256gb-unlocked-sku-sm-s942uzdexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/galaxy-s26-256gb-unlocked-sku-sm-s942uzkexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/galaxy-s26-256gb-unlocked-sku-sm-s942uzsexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/galaxy-s26-256gb-unlocked-sku-sm-s942uzvexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/galaxy-s26-256gb-unlocked-sku-sm-s942uzwexaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/galaxy-s26-512gb-unlocked-sku-sm-s942ulbfxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/galaxy-s26-512gb-unlocked-sku-sm-s942uzdfxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/galaxy-s26-512gb-unlocked-sku-sm-s942uzkfxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/galaxy-s26-512gb-unlocked-sku-sm-s942uzsfxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/galaxy-s26-512gb-unlocked-sku-sm-s942uzvfxaa/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/us/smartphones/galaxy-s26/buy/galaxy-s26-512gb-unlocked-sku-sm-s942uzwfxaa/",
+          "category": "smartphone"
+        }
+      ]
+    },
+    "samsung_kr": {
+      "market": "KR",
+      "host": "www.samsung.com",
+      "robots_url": "https://www.samsung.com/robots.txt",
+      "urls": [
+        {
+          "url": "https://www.samsung.com/sec/smartphones/all-smartphones/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NLBBKOD",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NLBBKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NLBRKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NLBWKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NZDBKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NZDRKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NZDWKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NZKBKOD",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NZKBKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NZKRKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NZKWKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NZSBKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NZSRKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NZSWKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NZVBKOD",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NZVBKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NZVRKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NZVWKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NZWBKOD",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NZWBKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NZWRKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26-ultra/buy/?modelCode=SM-S948NZWWKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S741NLGWKOD",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S741NLGWKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S741NZKWKOD",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S741NZKWKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S741NZVWKOD",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S741NZVWKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S942NLBEKOD",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S942NLBEKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S942NLBFKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S942NZDEKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S942NZDFKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S942NZKEKOD",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S942NZKEKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S942NZKFKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S942NZSEKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S942NZSFKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S942NZVEKOD",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S942NZVEKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S942NZVFKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S942NZWEKOD",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S942NZWEKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S942NZWFKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S947NLBAKOD",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S947NLBAKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S947NLBEKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S947NZDAKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S947NZDEKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S947NZKAKOD",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S947NZKAKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S947NZKEKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S947NZSAKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S947NZSEKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S947NZVAKOD",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S947NZVAKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S947NZVEKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S947NZWAKOD",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S947NZWAKOO",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://www.samsung.com/sec/smartphones/galaxy-s26/buy/?modelCode=SM-S947NZWEKOO",
+          "category": "smartphone"
+        }
+      ]
+    },
+    "fptshop": {
+      "market": "VN",
+      "host": "fptshop.com.vn",
+      "robots_url": "https://fptshop.com.vn/robots.txt",
+      "urls": [
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/iphone-15",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/iphone-17",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/iphone-17-pro",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/iphone-17-pro-max",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/iphone-18-pro",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/iphone-18-pro-max",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/iphone-duo",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/samsung-galaxy-a07",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/samsung-galaxy-a08",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/samsung-galaxy-a17",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/samsung-galaxy-a26",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/samsung-galaxy-a27",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/samsung-galaxy-s25-fe",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/samsung-galaxy-s25-plus",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/samsung-galaxy-s25-ultra",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/samsung-galaxy-s26",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/samsung-galaxy-s26-fe",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/samsung-galaxy-s26-ultra",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/samsung-galaxy-z-flip8",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/samsung-galaxy-z-fold7",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/samsung-galaxy-z-fold8",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/xiaomi-15t",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/xiaomi-17-ultra",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/xiaomi-17t-pro",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/xiaomi-poco-c81-pro",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/xiaomi-poco-m8-pro-8gb",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/xiaomi-poco-x7",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/xiaomi-redmi-a7",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/xiaomi-redmi-note-15",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/xiaomi-redmi-note-15-pro",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/xiaomi-redmi-note-17",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/xiaomi-redmi-note-17-5g",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/dien-thoai/xiaomi-redmi-note-17-pro-max",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/acer-aspire-7-gaming-a715-59g-53gz-core-5-210h",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/acer-aspire-go-14-ag14-72p-563l-core-5-120u",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/acer-aspire-go-14-ai-ag14-i71m-50al-u5-125h",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/acer-aspire-go-15-ai-ag15-52p-52wt",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/acer-aspire-lite-14-al14-44p-r0sp-r7-7730u",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/acer-aspire-lite-14-al14-45p-r7z3",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/acer-aspire-lite-14-al14-47p-r0tr-r5-3500u",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/acer-aspire-lite-14-al14-57p-59hb-core-5-320?sku=00931899",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/acer-aspire-lite-15-al15-36p-30tn-c3-n350",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/acer-gaming-aspire-7-a715-59g-59rd-core-5-210h",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/acer-gaming-nitro-v-15-propanel-anv15-52-59rr-core-5-210h",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/acer-gaming-nitro-v-15-propanel-anv15-52-72bm-i7-13620h",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/acer-gaming-nitrov-15-propanel-anv15-52-74um-core7-240h",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/acer-nitro-propanel-gaming-anv15-52-50rb-core-5-210h",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/acer-nitro-propanel-gaming-anv15-52-73z8-c7-240h",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/acer-swift",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/acer-swift-go-14-ai-sfg14-75-5264-ultra-5-226v",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/asus-expertbook-p1503cva-c5h16-63ws-core-5-210h",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/asus-expertbook-p3-g2-pm3406cha-ly0089w-r7-8840hs",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/asus-rog",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/asus-tuf-gaming",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/asus-tuf-gaming-f16-fx607vjr-tu320w-core-5-205h",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/asus-vivobook",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/asus-vivobook-14-x1407ca-ly203w-ultra-5-225h",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/asus-vivobook-16-x1607ca-mb387w-ultra-5-225h",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/asus-vivobook-gaming-v16-v3607vj-tk189w-core-5-210h",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/asus-vivobook-go-14-e1404fa-eb935w-r5-40",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/asus-vivobook-go-15-e1504fa-bq340w-r5-40",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/asus-vivobook-s16-s5608qa-mb354w-qualcomm-x1-26-101",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/asus-vivobook-x1404va-eb355w-core-7-150u",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/colorful-rimbook-l1-i5-12450h-ce50016512c-g-e1ac",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/dell-14-dc14250-core-5-120u-dc4c5386w",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/dell-15-dc15250-i5-1334u-884116652434-nk",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/dell-inspiron",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/gigabyte-gaming-eagle-9ljr2vnf93sh-r5-7533hs",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/hp-14-em0024au-ryzen-5-7520u-d0bg8pa",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/hp-14-hc0028tu-ultra-5-225u-d72bjpa",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/hp-15-fd1289tu-ultra-7-155h-c2cv8pa",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/hp-250r-g10-core-5-120u-c3sh7at",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/hp-gaming-victus-15-fa2731tx-i5-13420h-b85lnpa",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/hp-omnibook-5-ai-16-af1048tu-ultra-5-225u-bz7q9pa",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/hp-omnibook-7-14-fr0033tu-ultra-5-225u-c1mn2pa",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/lenovo-gaming-loq-15irh11e-core-5-205h-83y9003vvn",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/lenovo-gaming-loq-15irh11e-core-7-230h-83y9003yvn",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/lenovo-ideapad",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/lenovo-ideapad-slim-3-14iph11-u5-322-83uq003nvn",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/lenovo-ideapad-slim-3-14iwc11-83rq002pvn",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/lenovo-ideapad-slim-3-16iwc11-83rs002kvn",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/lenovo-legion-gaming",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-air-13-m5-2026-10cpu-8gpu-16gb-512gb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-neo-13-inch-8gb-256gb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-pro-14-m5-2026-10cpu-10gpu-16gb-1tb-96w",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-pro-14-m5-pro-2026-15cpu-16gpu-24gb-1tb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-pro-16-m5-pro-2026-18cpu-20gpu-24gb-1tb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://fptshop.com.vn/may-tinh-xach-tay/msi-modern-14-f1mg-432vn-core-5-120u",
+          "category": "laptop"
+        }
+      ]
+    },
+    "hoangha": {
+      "market": "VN",
+      "host": "hoanghamobile.com",
+      "robots_url": "https://hoanghamobile.com/robots.txt",
+      "urls": [
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/dien-thoai-oppo-find-x9-12gb-256gb",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/dien-thoai-oppo-find-x9-16gb-512gb",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/dien-thoai-oppo-find-x9-pro-16gb-512gb",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/iphone-17",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/iphone-18-pro",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/iphone-18-pro-max",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/iphone-duo",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/oppo-reno12-f-4g-8gb-256gb",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/oppo-reno13-f-5g-12gb-256gb",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/oppo-reno15-f-5g-8gb-256gb",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/samsung-galaxy-a08",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/samsung-galaxy-a18",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/samsung-galaxy-a27",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/samsung-galaxy-a57",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/samsung-galaxy-s25-ultra",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/samsung-galaxy-s26-12gb-512gb",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/samsung-galaxy-s26-fe",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/samsung-galaxy-s26-plus-12gb-512gb",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/samsung-galaxy-s26-ultra",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/samsung-galaxy-z-flip7-5g-12gb-512gb",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/samsung-galaxy-z-fold7-5g-12gb-256gb-bhdt",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/samsung-galaxy-z-fold7-5g-12gb-512gb",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/samsung-galaxy-z-fold7-5g-12gb-512gb-bhdt",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/samsung-galaxy-z-fold8",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/samsung-galaxy-z-fold8-ultra",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/xiaomi-17t",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/xiaomi-17t-12gb-256gb",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/xiaomi-18-pro",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/xiaomi-18-pro-max",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/xiaomi-redmi-a7-pro",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/xiaomi-redmi-note-14-5g-8gb-256gb",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/xiaomi-redmi-note-15-5g-6gb-128gb",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/xiaomi-redmi-note-15-6gb-128gb",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/xiaomi-redmi-note-15-pro-12gb-256gb",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/dien-thoai/xiaomi-redmi-note-15-pro-5g-12gb-256gb",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/asus-gaming-tuf-fx507zc4-hn095w",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/asus-gaming-v16-v3607v-tk416w",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/asus-vivobook-14-x1407ca-ly008w",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/asus-vivobook-14-x1407ca-ly203w",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/asus-vivobook-15-x1504ma-bq1348w",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/asus-vivobook-go-14-e1404fa-eb935w",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/asus-vivobook-s-14-oled-s5406sa-pp060ws",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/dell-14-dc14250-dc4c5386w",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/dell-pro-14-essential-pv14250-71092353",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/hp-15-fd0015tu-a19c5pa",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/hp-omnibook-5-16-ag1068au-bz7t0pa",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-acer-aspire-3-a314-23m-r4tx-nx-kexsv-001",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-acer-gaming-aspire-7-a715-59g-57tu",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-acer-gaming-aspire-7-a715-59g-73lb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-asus-tuf-gaming-a15-fa506ihrb-hn019w-r5-4600h-8gb-512gb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-asus-tuf-gaming-a15-fa506ncr-hn047w",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-asus-tuf-gaming-a15-fa506nfr-hn075w",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-asus-tuf-gaming-f16-fx607vj-rl034w",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-asus-tuf-gaming-fa506nfr-hn006w",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-asus-vivobook-15-x1504za-nj582w-chinh-hang",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-asus-vivobook-go-e1404fa-nk177w-chinh-hang",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-asus-vivobook-x1404va-eb355w",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-asus-vivobook-x421eayb-a415ea-i3-1125g4-8gb-512gb-win11",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-asus-zenbook-14-oled-ux3402va-km203w-chinh-hang",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-dell-latitude-3540-71038100",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-dell-latitude-5550-71047019",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-gaming-lenovo-loq-15irx9-83dv00d5vn",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-hp-victus-15-fa2731tx-b85lnpa",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-lenovo-ideapad-1-15amn7-82vg0022vn-chinh-hang",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-lenovo-loq-15irx10-83je006pvn",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-lenovo-loq-15irx10-83je00pevn",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/laptop-lenovo-v14-g4-iru-83a000fqvn",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/lenovo-ideapad-slim-3-14iph11-83uq000jvn",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/lenovo-ideapad-slim-3-14iwc11-83rq002pvn",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/lenovo-loq-15irh11e-83y9003vvn",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/lenovo-loq-15irh11e-83y9003yvn",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-air-m2-13-2022-16gb-256gb-chinh-hang-apple-viet-nam",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-air-m2-15-inch-8gb-256gb-chinh-hang-apple-viet-nam",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-air-m3-13-6-inch-24gb-512gb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-air-m3-13-inch-16gb-512gb-chinh-hang-apple-viet-nam",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-air-m4-13-6-inch-16gb-512gb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-air-m5-15-inch-16gb-1tb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-air-m5-16gb-512gb-70w",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-pro-14-inch-m5-10cpu-10gpu-16gb-1tb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-pro-14-inch-m5-10cpu-10gpu-16gb-512gb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-pro-14-inch-m5-10cpu-10gpu-24gb-1tb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-pro-m6",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-pro-m6-24gb-1tb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-pro-m6-32gb-1tb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-pro-proled-xdr-14-inch-m5-max-18cpu-32gpu-36gb-2tb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-pro-proled-xdr-14-inch-m5-pro-15cpu-16gpu-24gb-1tb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-pro-proled-xdr-14-inch-m5-pro-18cpu-20gpu-48gb-1tb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-pro-proled-xdr-16-inch-m5-max-18cpu-32gpu-36gb-2tb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-pro-proled-xdr-16-inch-m5-max-18cpu-40gpu-48gb-2tb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-pro-proled-xdr-16-inch-m5-pro-18cpu-20gpu-24gb-1tb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook-pro-proled-xdr-16-inch-m5-pro-18cpu-20gpu-48gb-1tb",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook/macbook-air",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook/macbook-air/macbook-air-m2",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook/macbook-air/macbook-air-m3",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook/macbook-pro",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook/macbook-pro/macbook-pro-m4",
+          "category": "laptop"
+        },
+        {
+          "url": "https://hoanghamobile.com/laptop/macbook/macbook-pro/macbook-pro-m5",
+          "category": "laptop"
+        }
+      ]
+    },
+    "tiki": {
+      "market": "VN",
+      "host": "tiki.vn",
+      "robots_url": "https://tiki.vn/robots.txt",
+      "urls": [
+        {
+          "url": "https://tiki.vn/apple-iphone-17-pro-max-p278628866.html?spid=278630778",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://tiki.vn/apple-iphone-17-pro-p278628812.html?spid=278630772",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://tiki.vn/apple-macbook-air-13-inch-m5-10cpu-8gpu-16gb-512gb-hang-chinh-hang-p279225805.html?spid=279225809",
+          "category": "laptop"
+        },
+        {
+          "url": "https://tiki.vn/dien-thoai-samsung-galaxy-a07-5g-4gb-128gb-hang-chinh-hang-p279418598.html?spid=279418600",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://tiki.vn/dien-thoai-samsung-galaxy-a17-5g-4gb-128gb-hang-chinh-hang-p279212199.html?spid=279212203",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://tiki.vn/dien-thoai-samsung-galaxy-a17-5g-camera-50mp-ios-kinh-cuong-luc-gorilla-victus-ai-gemini-hang-chinh-hang-p278890829.html?spid=278890836",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://tiki.vn/dien-thoai-samsung-galaxy-a57-5g-8gb-128gb-hang-chinh-hang-p279297038.html?spid=279297040",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://tiki.vn/dien-thoai-samsung-galaxy-s26-12gb-256gb-hang-chinh-hang-p279277056.html",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://tiki.vn/dien-thoai-samsung-galaxy-s26-12gb-512gb-hang-chinh-hang-p279277445.html?spid=279277449",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://tiki.vn/dien-thoai-xiaomi-redmi-15-5g-4gb-128gb-hang-chinh-hang-p279418684.html?spid=279418688",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://tiki.vn/dien-thoai-xiaomi-redmi-note-15-8gb-128gb-hang-chinh-hang-p279503231.html?spid=279503233",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://tiki.vn/dien-thoai-xiaomi-redmi-note-15-pro-5g-12gb-256gb-hang-chinh-hang-p279254865.html?spid=279254867",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://tiki.vn/dien-thoai-xiaomi-redmi-note-15-pro-8gb-256gb-hang-chinh-hang-p279419089.html?spid=279419093",
+          "category": "smartphone"
+        },
+        {
+          "url": "https://tiki.vn/macbook-neo-a18-pro-hang-chinh-hang-p279212151.html?spid=279212176",
+          "category": "laptop"
+        },
+        {
+          "url": "https://tiki.vn/man-hinh-gaming-ls27fg502eexxv-odyssey-g5-g50f-27-inch-qhd-180hz-1ms-p279113566.html",
+          "category": "unknown"
+        },
+        {
+          "url": "https://tiki.vn/man-hinh-gaming-odyssey-g5-g55c-ls32cg552eexxv-32-inch-qhd-165hz-p279113664.html",
+          "category": "unknown"
+        },
+        {
+          "url": "https://tiki.vn/man-hinh-gaming-samsung-odyssey-g5-g53f-ls27fg530eexxv-27-inch-qhd-200hz-1ms-hang-chinh-hang-p279171218.html",
+          "category": "unknown"
+        },
+        {
+          "url": "https://tiki.vn/man-hinh-gaming-samsung-odyssey-g5-g55c-ls27cg552eexxv-27-0-inch-2k-va-165hz-1ms-freesync-hdr10-curved-p277618871.html",
+          "category": "unknown"
+        },
+        {
+          "url": "https://tiki.vn/msi-modern-14-b11mou-851vn-gray-i3-1115g4-8gb-256gb-ssd-w10-p158583026.html",
+          "category": "laptop"
+        },
+        {
+          "url": "https://tiki.vn/msi-modern-14-b11sbu-668vn-carbon-gray-i5-1155g7-8gb-512gb-ssd-mx450-2gb-w10-p158583221.html",
+          "category": "laptop"
+        }
+      ]
+    }
+  }
+}

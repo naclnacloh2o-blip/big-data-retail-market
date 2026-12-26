@@ -1,0 +1,27 @@
+# Dữ liệu lớn, kho lưu trữ cũ và artifact chạy cục bộ (không đẩy lên Git)
+data/
+archive/
+runs/
+*.sqlite3
+*.sqlite3-*
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.html.gz
+
+# Môi trường Python & bộ nhớ đệm
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# File hệ điều hành & trình soạn thảo
+.DS_Store
+~$*.docx
+.omx/

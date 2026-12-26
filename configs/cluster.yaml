@@ -1,0 +1,68 @@
+# Cấu hình cụm 2 máy Mac + Windows 3 client (HDFS 3.4.1 + Apache Spark 4.0.1 Standalone)
+# Khớp thiết kế mục 5.1, 5.3 và 6.1 trong 05-MASTER-CONTEXT-FULL-DESIGN.md.
+# Hiện giữ 127.0.0.1 / local[*] để test Mac 1 trước; khi nối 2 máy đổi host sang mac1/mac2 (Tailscale/LAN).
+
+cluster:
+  mode: "standalone_2_nodes"   # Khi test 1 máy có thể đổi sang "local"
+  network: "tailscale_or_lan"
+  python_version: "3.12"       # Hai máy Mac phải dùng cùng phiên bản Python & PySpark
+  hadoop_version: "3.4.1"
+  hadoop_java_version: "11"    # Đặt JAVA_HOME trỏ JDK 11 trong hadoop-env.sh
+  spark_version: "4.0.1"
+  spark_java_version: "17"     # Đặt JAVA_HOME trỏ JDK 17 trong spark-env.sh
+
+nodes:
+  master:
+    name: "mac-1-master"
+    host: "127.0.0.1"          # Đổi thành hostname/IP thật của Mac 1 (vd: mac1) khi nối 2 máy
+    roles: ["hdfs-namenode", "hdfs-datanode", "spark-master", "spark-worker", "driver", "serving"]
+    ram_gb: 16
+    cores: 8
+    namenode_heap: "1g"        # HDFS_NAMENODE_OPTS="-Xmx1g"
+    datanode_heap: "1g"        # HDFS_DATANODE_OPTS="-Xmx1g"
+  worker:
+    name: "mac-2-worker"
+    host: "REPLACE_WITH_MAC2_HOST"
+    roles: ["hdfs-datanode", "spark-worker"]
+    datanode_heap: "1g"
+  client:
+    name: "win-3-client"
+    roles: ["browser-client"]  # Chỉ mở UI :9870, :8080, :4040, :8000 — không chạy task
+
+hdfs:
+  namenode_uri: "hdfs://127.0.0.1:9000"   # Khi nối 2 máy đổi thành "hdfs://mac1:9000"
+  namenode_http_port: 9870
+  base_path: "/retail"
+  block_size_bytes: 134217728             # 128 MiB (dfs.blocksize)
+  replication: 2                          # 2 DataNode -> replication=2 (chịu lỗi mất DN2)
+  use_datanode_hostname: true             # dfs.{client,datanode}.use.datanode.hostname
+  heartbeat_interval_sec: 3               # Ngưỡng chết demo: 2*10000 + 10*3*1000 = 50000 ms
+  heartbeat_recheck_interval_ms: 10000
+  stale_datanode_interval_ms: 30000
+  avoid_read_stale_datanode: true
+  replace_datanode_on_failure_policy: "NEVER"  # Không tìm DN thứ 3 trong pipeline 2 máy
+  paths:
+    bronze_requests: "/retail/bronze/requests"
+    silver_observations: "/retail/silver/observations"
+    gold_daily_prices: "/retail/gold/daily_prices"
+    gold_price_stats: "/retail/gold/price_stats"
+    manifests: "/retail/manifests"
+
+spark:
+  master_url: "local[*]"                  # Khi chạy 2 máy đổi thành "spark://mac1:7077"
+  master_ui_port: 8080
+  driver_ui_port: 4040
+  app_name: "retail-price-lakehouse"
+  timezone: "UTC"
+  resources:
+    cores_max: 4                          # Tổng 4 core trên cụm 2 máy (mỗi Worker 2 core)
+    executor_cores: 2
+    executor_memory: "3g"
+    driver_memory: "2g"
+  sql_tuning:
+    max_partition_bytes: "8m"             # spark.sql.files.maxPartitionBytes
+    parquet_columnar_reader_batch_size: 64
+    arrow_max_records_per_batch: 32       # spark.sql.execution.arrow.maxRecordsPerBatch
+    adaptive_enabled: true
+    shuffle_partitions: 8
+    task_max_failures: 4

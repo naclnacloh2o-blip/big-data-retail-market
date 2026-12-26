@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Cấu hình lõi Hadoop HDFS 3.4.1 (mục 5.3) -->
+<configuration>
+  <property>
+    <name>fs.defaultFS</name>
+    <!-- Test 1 máy Mac 1: 127.0.0.1:9000. Khi ghép Mac 2 đổi 1 dòng này thành hdfs://mac1:9000 -->
+    <value>hdfs://127.0.0.1:9000</value>
+  </property>
+
+  <property>
+    <name>hadoop.tmp.dir</name>
+    <!-- Tách khỏi /tmp của macOS và tuyệt đối tách khỏi retail_market/data/ của crawler -->
+    <value>${user.home}/hdfs_data/tmp</value>
+  </property>
+</configuration>
