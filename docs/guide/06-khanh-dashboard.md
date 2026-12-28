@@ -1,0 +1,48 @@
+# Khánh · Dashboard lịch sử giá điện thoại của Nhóm 9
+
+Bạn phụ trách trọn phần phục vụ dữ liệu, backend và frontend của Retail Phone Price History & Anomaly Detection Lakehouse tại HUST. Hãy đọc dữ liệu thật, lập kế hoạch ngắn rồi triển khai, chạy, mở trình duyệt và tự sửa đến khi demo được. Giao diện tiếng Việt phải đạt độ hoàn thiện của một trang bán lẻ điện thoại lớn. Đây là công cụ tra cứu và phân tích giá, không thực hiện giao dịch.
+
+## 1. Bắt đầu trên mac2
+
+- Làm việc trong repo big-data-retail-market. Đọc `docs/spec/03-business.md`, `04-queries.md`, `05-data-contracts.md`, `06-requirements.md`, `09-traceability.md` cùng thư mục và mục 7–9 của `docs/guide/05-MASTER-CONTEXT-FULL-DESIGN.md`. Lập bảng đối chiếu Q-01…06 với truy vấn, API và test. Tách yêu cầu đích khỏi những gì bản Gold hiện có thực sự hỗ trợ.
+- Tìm `Gold_Nhom9_Full48_20261228.zip` trong Downloads, thư mục dự án hoặc thư mục nhận Taildrop. Giải nén vào thư mục riêng, giữ nguyên cây thư mục. Đặt GOLD_ROOT bằng đường dẫn tuyệt đối tới thư mục Gold_Nhom9_Full48_20261228 chứa runs/. Không chép đè dữ liệu hiện có. Trong đó có hai ảnh mẫu `references/01-hoangha.png` và `references/02-cellphones.png`. Mở cả hai để xem trước khi thiết kế.
+- Từ gốc repo dùng Python 3.12, uv.lock, DuckDB 2.0.1. Chạy `uv run --frozen python scripts/check_dashboard_bundle.py "$GOLD_ROOT"`. Nếu thiếu gói, báo đúng tên file cần nhận, vẫn chuẩn bị code và test nhưng không giả số liệu hay báo đã nghiệm thu.
+- Mở `$GOLD_ROOT/runs/gold_local/full48_20261228T080609Z/dashboard.duckdb` bằng `duckdb.connect(..., read_only=True)`. Đọc manifest.json, SHOW TABLES, DESCRIBE và mẫu từng bảng. Kiểm tra SQL trong `scripts/gold_dashboard.sql`, không chạy lại DDL trên bản gốc. Không cần HDFS, Spark hay crawler. Không commit database, ảnh, bản ZIP, .env, node_modules hoặc file build. Giữ nguyên data/, archive/, code/daily_crawler/, luu_tru_goc/ và công việc có sẵn của nhóm.
+- Nếu làm từ bản giải nén độc lập thì dùng bản sao hướng dẫn và script trong gói. Khi có Git, triển khai trên nhánh riêng của Khánh. Bảo toàn thay đổi chưa commit.
+
+## 2. Database và API
+
+Dùng DuckDB có sẵn làm nguồn chuẩn, FastAPI và Uvicorn cho API, mã Python trong `src/retail_lakehouse/serving/`, giao diện trong `apps/dashboard/`. Ưu tiên React, TypeScript, Vite, biểu đồ ECharts và icon SVG đồng bộ. Khóa phiên bản frontend, dùng font hỗ trợ tiếng Việt và tài nguyên local để trình chiếu khi mạng yếu. Không bắt chạy lại pipeline hay cài thêm máy chủ database.
+
+- Viết lớp truy vấn có tham số, mô hình trả về rõ ràng, giới hạn phân trang và khoảng ngày, whitelist trường sắp xếp. Thiết kế sơ đồ quan hệ và từ điển trường theo dữ liệu quan sát. Chỉ tạo view bổ sung trong lớp phục vụ tách biệt nếu cần. Dùng kết nối chỉ đọc phù hợp khi có nhiều request. Ghim một phiên bản nhất quán cho mỗi request. Kiểm hash trước công bố, thay con trỏ current_version.json bằng os.replace trong vùng serving riêng, thử lỗi trước khi công bố và giữ bản cũ.
+- Tạo /api/health, /api/meta trả phiên bản, nguồn, ngày thực sự có theo thị trường. Mặc định VN ngày 22/12/2026. Với US, KR lấy ngày cuối của từng thị trường. Cho chọn cả ngày khuyết. Hiện ngày dữ liệu ở vị trí dễ thấy.
+- Q-01 GET /api/products. Tìm theo tên, lọc nguồn, hãng, giá, ngày, thị trường, sắp xếp, phân trang ổn định. Áp dụng bộ lọc cửa hàng trước khi lấy giá từ, rồi lọc khoảng giá. Kiểm tra bằng macro products_on. Một thẻ cho mỗi local_product_id. Không gộp model bằng tên gần giống.
+- Q-02 GET /api/products/{id}. Trả thông tin máy và các tổ hợp RAM, bộ nhớ, màu, mạng thực sự tồn tại. Đổi lựa chọn cập nhật ảnh, giá, nơi bán và lịch sử đồng bộ. Khi thiếu variant_candidate_id, giữ offer_id riêng, vẫn cho xem lịch sử.
+- Q-03 GET /api/variants/{id}/offers. Hiển thị cửa hàng, seller nếu có, trạng thái, giá, thời gian và liên kết nguồn. Tách giá điều kiện, giá khoảng, hết hàng, thiếu quan sát. Chỉ so cùng biến thể, ngày, thị trường và đồng tiền. Không dùng khóa NULL để gom chung.
+- Q-04 GET /api/products/{id}/related. Tối đa 4 model khác cùng ngày, thị trường và tiền tệ, ±20% giá, ưu tiên cùng hãng rồi khoảng cách giá, tên và ID.
+- Q-05 và Q-06 GET /api/variants/{id}/history và /stats. Hỗ trợ truy vấn theo offer_id khi chưa ghép được variant. Lịch sử từng offer có bộ chọn 7, 30 ngày, toàn kỳ và khoảng tùy chọn. Dùng price_history hoặc generate_series giữ chỗ trống, biểu đồ ngắt đoạn khi thiếu. Thống kê trong khoảng gồm giá gần nhất có ngày thật, min, max, trung bình, số ngày hợp lệ. Tách khỏi thống kê trước ngày D.
+- GET /api/anomalies và /api/evidence/{observation_id}. Nối gold_price_stats theo offer_id, business_date, currency và chọn đúng window_days 30 hoặc 45. Hiện n, trung vị, Q1, Q3, ngưỡng IQR, phần trăm so trung vị, đáy trước D và lý do gắn nhãn. Tra observation_id, request_id, raw_sha256, evidence_locator, URL nguồn và ngày thu. Gói này không chứa raw HTML. Nếu thiếu kho gốc, hiện rõ giới hạn. Không lấy trang trực tuyến thay bằng chứng cũ. Không cho trình duyệt truyền đường dẫn file.
+- Ảnh phục vụ theo khóa từ image_cache, local_path tính từ GOLD_ROOT. Chỉ đọc file đã xác minh trong runs/gold_images/files. Dùng ảnh đúng sản phẩm, object-fit contain, có kích thước đặt trước và fallback trung tính. Ảnh cấp model cần ghi chú minh họa khi đổi màu.
+
+## 3. Quy tắc dữ liệu bắt buộc
+
+- Bản này là LOCAL_PREVIEW. daily_price có comparison_eligible=false và price_rank=NULL. Dùng dashboard_prices.valid_price để xem giá từng nguồn. Nếu dùng preview_rank, ghi rõ “So sánh thử nghiệm” và chỉ so ứng viên đủ điều kiện. Chưa có bản đồ VERIFIED, chưa thể khẳng định giá rẻ nhất toàn thị trường. Không tự điền RAM, 4G/5G, màu hoặc liên kết Tiki thiếu xác minh.
+- Dùng dashboard_ranges cho Apple và các khoảng giá khác. Không đưa giá thấp của khoảng vào hạng variant. Tách VND, USD, KRW và ngày địa phương. Không đổi tiền, không nối ngày thiếu, không đổi NULL thành 0. Delta ngày so D−1 của đúng offer. Giảm so trung vị phải ghi rõ kỳ so sánh. Tín hiệu bất thường không chứng minh cửa hàng đang khuyến mại.
+- Dùng dữ liệu Gold thật cho mọi con số, thẻ, bộ lọc và biểu đồ. Không tạo đánh giá sao, trả góp, voucher, giá gạch ngang hoặc % giảm giả. Mẫu giả lập chỉ dùng trong unit test có ghi rõ.
+
+## 4. Tiêu chuẩn thiết kế và trải nghiệm
+
+Hãy xây một sản phẩm có nhận diện riêng, đủ đẹp để chiếu toàn màn hình trước hội đồng. Tham khảo độ hoàn thiện của Hoàng Hà Mobile và CellphoneS trong hai ảnh đi kèm. Dùng thương hiệu riêng của nhóm, không lấy logo hoặc banner quảng cáo của cửa hàng.
+
+1. **Tra cứu điện thoại**. Thanh đầu trang xanh ngọc đậm, wordmark gọn, ô tìm kiếm trắng rộng có gợi ý bàn phím, bộ chọn thị trường và ngày. Hai tab rõ nét. Ngay bên dưới là dải giới thiệu thấp với ảnh điện thoại thật, một phát hiện giá có ngày, nguồn và nút xem chi tiết hoạt động được. Cho thấy hàng sản phẩm đầu ngay ở màn hình laptop. Hàng lọc nhanh theo hãng, nguồn, dung lượng và khoảng giá, nút xóa lọc, tổng kết quả, sắp xếp.
+2. Lưới bán lẻ rộng tối đa khoảng 1320 px, 4–5 cột laptop/desktop, 3 cột tablet, 2 cột điện thoại. Thẻ trắng đồng đều, nền trang xám sáng, viền nhẹ, góc bo vừa phải, ảnh lớn cân giữa, tên máy tối đa hai dòng, giá đỏ đậm nổi bật, cấu hình và nguồn rõ ràng, biến động có mốc so sánh. Căn thẳng hàng giá giữa các thẻ. Giữ khoảng trắng vừa đủ, tránh lạm dụng badge. Hover, focus, loading, lỗi, không có kết quả và ảnh hỏng đều phải được thiết kế.
+3. Trang chi tiết mở từ thẻ, có URL chia sẻ được và nút quay lại giữ bộ lọc. Ảnh lớn bên trái, cấu hình và lựa chọn bên phải. Bảng nơi bán dễ quét, biểu đồ nhiều đường có chú giải từng nguồn, tooltip ngày, giá, trạng thái. Bấm điểm giá để xem bằng chứng. Sản phẩm liên quan ở cuối.
+4. **Phân tích bất thường**. Giữ cùng hệ thống thiết kế. Mặc định toàn kỳ gần nhất có dữ liệu để người xem thấy các tín hiệu thực. Bộ lọc ngày, nguồn, thị trường, cửa sổ 30/45. Danh sách có ảnh, giá quan sát, trung vị, mức lệch và ngày. Chọn dòng mở biểu đồ có ngưỡng, giải thích bằng tiếng Việt và liên kết tới lịch sử. Phân biệt số lượt cảnh báo với số chuỗi duy nhất.
+5. Có thể thao tác bằng bàn phím, tương phản tốt, tên dài không tràn. Không dùng sidebar quản trị chung chung, khối số liệu chiếm hết màn đầu, nút vô dụng hoặc biểu đồ trang trí. Mọi hành động phải thay đổi đúng dữ liệu hoặc điều hướng đúng nơi.
+
+## 5. Nghiệm thu trước khi giao lại
+
+- Đối chiếu SQL trực tiếp, API và UI. Snapshot có 8 bảng, 17.100 dòng daily_price, 11.289 giá hợp lệ có ảnh, 449 khoảng giá, 114 thẻ theo products_on('2026-12-22','VN'). Toàn bộ thị trường và toàn kỳ có 39 tín hiệu ANOMALY_DROP mặc định 30 ngày. Không hardcode các số này vào app.
+- Kiểm iPhone 17 256 GB Tím Oải Hương ngày 14/12. Hoàng Hà 27.990.000 đ, FPT 28.490.000 đ, CellphoneS 28.990.000 đ. FPT thiếu bằng chứng mạng, không ép vào bảng hạng chung. Kiểm Samsung US sku:SM-S741ULGAXAA ngày 18/11 thiếu, ngày 19/11 giá 499,99 USD và delta NULL. Kiểm 26/11 VN khuyết, đồng hạng, hết hàng, ngày toàn NULL, bộ lọc nguồn và hai thị trường khác tiền tệ.
+- Chạy pytest cho API, lint, typecheck, build frontend và kiểm thử trình duyệt cho hai tab cùng trang chi tiết. Tự mở screenshot ở 1440×900, 1366×768 và 390×844, so với ảnh tham khảo, sửa các điểm yếu rồi chụp lại. Kiểm tra tiếng Việt, tải ảnh, console, request lỗi, bộ lọc, nút Back và biểu đồ. Báo rõ phần nào chưa thể kiểm chứng.
+- Bàn giao mã chạy được, README, sơ đồ database, mô tả API, lệnh khởi động duy nhất sau setup, URL demo cổng 8000, cách cho Windows truy cập qua LAN/Tailscale, ảnh chụp thực tế và kết quả test. Mặc định chạy local, cấu hình riêng cho demo LAN. Không thay đổi cụm của Khôi. Commit phần việc trên nhánh riêng, không ghi đè main.
