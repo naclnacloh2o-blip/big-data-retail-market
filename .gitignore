@@ -25,3 +25,12 @@ build/
 .DS_Store
 ~$*.docx
 .omx/
+
+# PriceLens local serving & demo assets
+.serving/
+Gold_Nhom9_*/
+.env
+node_modules/
+*.tsbuildinfo
+playwright-report/
+test-results/

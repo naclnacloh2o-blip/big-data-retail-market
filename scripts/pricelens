@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Start the local PriceLens demo after uv sync and the dashboard build.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export SERVING_DIR="${SERVING_DIR:-$PWD/.serving}"
+export GOLD_ROOT="${GOLD_ROOT:-$PWD/Gold_Nhom9_Full48_20261229}"
+if [[ ! -x .venv/bin/python ]]; then
+  uv sync --frozen
+fi
+if [[ ! -f "$SERVING_DIR/current_version.json" ]]; then
+  if [[ ! -d "$GOLD_ROOT/runs/gold_local" ]]; then
+    echo "Thiếu thư mục $GOLD_ROOT/runs/gold_local. Đặt GOLD_ROOT theo README." >&2
+    exit 1
+  fi
+  .venv/bin/python -m retail_lakehouse.serving.versions "$GOLD_ROOT"
+fi
+if [[ ! -f apps/dashboard/dist/index.html ]]; then
+  (cd apps/dashboard && npm ci && npm run build)
+fi
+exec .venv/bin/python -m uvicorn retail_lakehouse.serving.api:app \
+  --host "${PRICELENS_HOST:-127.0.0.1}" --port "${PRICELENS_PORT:-8000}"

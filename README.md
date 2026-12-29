@@ -2,6 +2,16 @@
 
 Dự án môn **Big Data Storage and Processing (Nhóm 9 — HUST)**: thu thập giá điện thoại đa nguồn theo ngày, lưu trữ phân tán trên **Hadoop HDFS (2 máy Mac)**, xử lý song song & tăng dần bằng **Apache Spark (PySpark)**, và phục vụ tra cứu cửa hàng rẻ nhất cùng lịch sử biến động giá qua **DuckDB + FastAPI**.
 
+## PriceLens · Tra cứu và phân tích giá
+
+Xem [hướng dẫn cài đặt, API và chia sẻ cho Windows](apps/dashboard/README.md), [ERD và từ điển dữ liệu](docs/guide/pricelens-schema.md) và [kết quả kiểm thử](docs/guide/pricelens-tests.md). Dữ liệu Full48 được phục vụ ở chế độ `LOCAL_PREVIEW`.
+
+Sau khi cài đặt, chạy tại gốc dự án và mở [dashboard](http://127.0.0.1:8000/) hoặc [Swagger](http://127.0.0.1:8000/docs).
+
+```bash
+./scripts/pricelens
+```
+
 ## Cấu trúc thư mục
 
 ```text

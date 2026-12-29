@@ -1,0 +1,35 @@
+{
+  "name": "pricelens-dashboard",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node swagger.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test:e2e": "node e2e.mjs"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "6.0.1",
+    "@tanstack/react-query": "5.109.0",
+    "echarts": "6.1.0",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "swagger-ui-dist": "5.36.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "playwright": "1.66.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0",
+    "vite": "7.3.8"
+  }
+}

@@ -24,6 +24,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
+    "httpx2>=2.18.3",
     "pytest>=8.0.0",       # Kiểm thử tự động tính đúng/sai trước mọi phép đo hiệu năng
 ]
 delta = [
