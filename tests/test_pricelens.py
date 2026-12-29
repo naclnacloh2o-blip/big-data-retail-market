@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 
 from retail_lakehouse.serving import api, versions
 
-ROOT = Path(os.getenv("GOLD_ROOT", versions.STORE / "Gold_Nhom9_Full48_20261228"))
+ROOT = Path(os.getenv("GOLD_ROOT", versions.REPO / "Gold_Nhom9_Full48_20261229"))
 DAY = "2026-12-14"
 VN = "v_d6b3f0c293eecde628a69b10"
 PID = "p_426320f91b13f21e61c14d6d"
@@ -55,10 +55,12 @@ def test_health_and_data(client, db):
     assert db.execute("select count(*) from observation_bindings").fetchone() == (
         18739,
     )
-    assert db.execute("select count(valid_price) from dashboard_prices").fetchone() == (
-        11289,
-    )
-    assert db.execute("select count(*) from dashboard_ranges").fetchone() == (449,)
+    assert db.execute(
+        "select count(valid_price) from dashboard_prices where not is_imputed"
+    ).fetchone() == (11289,)
+    assert db.execute(
+        "select count(*) from dashboard_ranges where not is_imputed"
+    ).fetchone() == (449,)
     assert db.execute(
         "select count(*) from daily_price where price_rank is not null or comparison_eligible"
     ).fetchone() == (0,)
@@ -190,7 +192,7 @@ def test_q05_q06_series(client, db):
         direct = db.execute(
             """select count(valid_price),min(valid_price),max(valid_price),round(avg(valid_price),2),
                     arg_max(valid_price,business_date) from dashboard_prices
-                    where offer_id=? and variant_candidate_id=? and business_date between '2026-11-15' and ?""",
+                    where not is_imputed and offer_id=? and variant_candidate_id=? and business_date between '2026-11-15' and ?""",
             [line["offer_id"], VN, DAY],
         ).fetchone()
         assert [
@@ -426,7 +428,7 @@ def test_interpolation_uses_both_neighbours_outside_selected_range(client):
 
 def test_estimates_do_not_rank_or_fill_other_fields(client):
     path = "/api/products?business_date=2026-11-26&include_estimates=true"
-    assert client.get(path).json()["total"] == 111
+    assert client.get(path).json()["total"] == 137
     filtered = client.get(path + "&max_price=10000000&sort=price_desc").json()["items"]
     prices = [r["estimate"]["price"] for r in filtered]
     assert prices and max(prices) <= 10000000 and prices == sorted(prices, reverse=True)
@@ -452,32 +454,44 @@ def test_estimates_do_not_rank_or_fill_other_fields(client):
         )
 
 
-def test_every_estimate_is_an_isolated_missing_day(db):
+def test_estimates_match_gold_and_link_to_observations(db):
     from retail_lakehouse.serving.queries import INTERPOLATED
 
-    # Check all interpolation results against the next real row of each offer.
-    for market, expected in (("VN", 297), ("US", 612), ("KR", 110)):
+    for market, prices, ranges in (("VN", 1258, 0), ("US", 617, 55), ("KR", 111, 5)):
         actual = db.execute(
             INTERPOLATED
             + """
-            select offer_id,business_date,estimate.price,estimate.previous_id,estimate.next_id
+            select offer_id,business_date,estimate.price,estimate.upper_price
             from catalog where estimate is not null order by 1,2""",
             [market],
         ).fetchall()
         direct = db.execute(
             """
-            with pairs as (
-              select offer_id,business_date,valid_price,observation_id,
-                lead(observation_id) over w next_id,lead(business_date) over w next_date,
-                lead(valid_price) over w next_price
-              from daily_price where market=?
-              window w as (partition by offer_id order by business_date)
-            )
-            select offer_id,business_date+1,(valid_price+next_price)/2,observation_id,next_id
-            from pairs where next_date=business_date+2 and valid_price is not null
-              and next_price is not null order by 1,2
+            select offer_id,business_date,valid_price,null from dashboard_prices
+            where is_imputed and valid_price is not null and market=?
+            union all
+            select offer_id,business_date,aggregate_low,aggregate_high from dashboard_ranges
+            where is_imputed and market=? order by 1,2
             """,
-            [market],
+            [market, market],
         ).fetchall()
-        assert len(actual) == expected
+        assert len(actual) == prices + ranges
         assert actual == direct
+        assert db.execute(
+            INTERPOLATED
+            + """
+            select count(*) from catalog c
+            left join daily_price a on a.observation_id=c.estimate.previous_id
+            left join daily_price b on b.observation_id=c.estimate.next_id
+            where c.estimate is not null and (
+                c.observation_id is not null or c.valid_price is not null
+                or c.preview_rank is not null or c.delta_pct is not null
+                or a.offer_id is distinct from c.offer_id
+                or a.business_date >= c.business_date
+                or a.business_date is distinct from c.estimate.previous_day
+                or b.business_date is distinct from c.estimate.next_day
+                or (c.estimate.next_id is not null and
+                    (b.offer_id is distinct from c.offer_id or b.business_date <= c.business_date))
+                or (c.estimate.next_id is null and c.estimate.price <> a.valid_price))""",
+            [market],
+        ).fetchone() == (0,)

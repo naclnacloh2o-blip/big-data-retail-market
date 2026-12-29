@@ -67,7 +67,7 @@ function Report({ p }: { p: Signal }) {
       )}
       {data?.series.some((l) => l.points.some((p) => p.estimate)) && (
         <p className="dim">
-          ◇ là giá ước tính từ hai ngày liền kề. Hệ thống chỉ dùng giá đã quan
+          ◇ là giá ước tính của Gold. Hệ thống chỉ dùng giá đã quan
           sát để phát hiện bất thường.
         </p>
       )}

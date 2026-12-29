@@ -28,6 +28,7 @@ type Trace = {
   line: Line;
   values: (number | null)[];
   dashed?: boolean;
+  upper?: boolean;
 };
 const colors = [
   "#008b79",
@@ -56,7 +57,7 @@ export function Chart({
       days = first.points.map((p) => p.day);
     const traces: Trace[] = [];
     for (const line of lines) {
-      const ranges = line.points.some((p) => p.aggregate_low != null);
+      const ranges = line.points.some((p) => p.aggregate_low != null || p.estimate?.upper_price != null);
       const name =
         stores[line.source] +
         (lines.filter((l) => l.source === line.source).length > 1
@@ -71,6 +72,7 @@ export function Chart({
         traces.push({
           line,
           name: name + " · Cao",
+          upper: true,
           values: line.points.map((p) => p.aggregate_high),
         });
       } else
@@ -106,9 +108,9 @@ export function Chart({
             const color = colors[index % colors.length];
             const values = trace.values.map((v, i) =>
               i === day
-                ? p.estimate!.price
+                ? trace.upper ? p.estimate!.upper_price : p.estimate!.price
                 : Math.abs(i - day) === 1
-                  ? v
+                  ? v ?? (trace.upper ? trace.line.points[i].estimate?.upper_price : trace.line.points[i].estimate?.price) ?? null
                   : null,
             );
             return [
@@ -184,7 +186,7 @@ export function Chart({
                   return (
                     prefix +
                     " · Ước tính   " +
-                    money(p.estimate.price, t.line.currency)
+                    money(t.upper ? p.estimate.upper_price : p.estimate.price, t.line.currency)
                   );
                 }
                 return (

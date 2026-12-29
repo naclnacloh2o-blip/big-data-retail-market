@@ -5,9 +5,14 @@ export type Params = Record<string, string>;
 export interface Estimate {
   price: number;
   previous_price: number;
-  next_price: number;
+  upper_price: number | null;
+  previous_high: number | null;
+  next_high: number | null;
+  previous_day: string;
+  next_day: string | null;
+  next_price: number | null;
   previous_id: string;
-  next_id: string;
+  next_id: string | null;
 }
 export interface Product {
   local_product_id: string;
@@ -190,6 +195,8 @@ export const money = (v: number | string | null, c: string | null) =>
     ? "—"
     : Number(v).toLocaleString("vi-VN", { maximumFractionDigits: 2 }) +
       ({ VND: " ₫", USD: " USD", KRW: " ₩" } as Params)[c];
+export const priceSpan = (low: number | null, high: number | null, currency: string | null) =>
+  high === null ? money(low, currency) : money(low, currency) + " – " + money(high, currency);
 export const dateVN = (s: string) => s.split("-").reverse().join("/");
 export const shortDate = (s: string) => dateVN(s).slice(0, 5);
 export const shift = (s: string, days: number) =>

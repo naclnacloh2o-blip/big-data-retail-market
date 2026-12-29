@@ -22,7 +22,7 @@ TABLES = {
     "product_image",
     "review_queue",
 }
-DEFAULT_VERSION = "full48_20261228T080609Z"
+DEFAULT_VERSION = "full48_20261229T151805Z"
 
 
 def digest(file):
@@ -79,8 +79,20 @@ def publish(root, version=DEFAULT_VERSION, store=STORE):
             "select 1 from daily_price group by offer_id,business_date having count(*)>1",
             "select 1 from gold_price_stats group by offer_id,business_date,currency,window_days having count(*)>1",
             "select 1 from observation_bindings group by observation_id having count(*)>1",
-            "select 1 from dashboard_prices group by observation_id having count(*)>1",
-            "select 1 from dashboard_ranges group by observation_id having count(*)>1",
+            *[
+                check
+                for table in ("dashboard_prices", "dashboard_ranges")
+                for check in (
+                    f"select 1 from {table} group by offer_id,business_date having count(*)>1",
+                    f"select 1 from {table} where not is_imputed group by observation_id having count(*)>1",
+                    f"select 1 from {table} where is_imputed is distinct from (observation_id is null)",
+                    f"""select 1 from {table} p join daily_price d using(offer_id,business_date)
+                        where p.is_imputed""",
+                )
+            ],
+            """select 1 from dashboard_prices where is_imputed and
+                (label is distinct from 'IMPUTED' or raw_sha256 is not null or preview_rank is not null
+                or delta_pct is not null or valid_price<=0)""",
             "select 1 from image_cache group by image_url having count(*)>1",
             "select 1 from daily_price group by offer_id having count(distinct currency)>1 or count(distinct network)>1",
             """select 1 from daily_price where variant_candidate_id is not null
@@ -93,7 +105,7 @@ def publish(root, version=DEFAULT_VERSION, store=STORE):
                 (availability != 'IN_STOCK' or valid_price<=0 or currency is null or
                 (market,currency) not in (('VN','VND'),('KR','KRW'),('US','USD')))""",
             """select 1 from dashboard_prices p left join daily_price d using(observation_id)
-               where p.valid_price is distinct from d.valid_price or d.offer_id is null
+               where (not p.is_imputed and (p.valid_price is distinct from d.valid_price or d.offer_id is null))
                  or (p.valid_price is not null and p.local_path is null)""",
             """select 1 from dashboard_prices p anti join image_cache i
                on i.image_url=p.image_src and i.status='OK' where p.valid_price is not null""",

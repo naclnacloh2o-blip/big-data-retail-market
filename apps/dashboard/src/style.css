@@ -476,6 +476,7 @@ nav button.active:after {
 }
 .dots {
   position: absolute;
+  z-index: 2;
   display: flex;
   gap: 4px;
   bottom: 4px;

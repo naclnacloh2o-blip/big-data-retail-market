@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export SERVING_DIR="${SERVING_DIR:-$PWD/.serving}"
-export GOLD_ROOT="${GOLD_ROOT:-$PWD/.serving/Gold_Nhom9_Full48_20261228}"
+export GOLD_ROOT="${GOLD_ROOT:-$PWD/Gold_Nhom9_Full48_20261229}"
 if [[ ! -x .venv/bin/python ]]; then
   uv sync --frozen
 fi

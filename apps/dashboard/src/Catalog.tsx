@@ -41,6 +41,7 @@ function Highlight({ item: p }: { item: Product }) {
   const open = useOpen();
   const points = data?.series[0].points || [];
   const valid = points.filter((d) => d.price != null);
+  const estimatedCount = points.filter((d) => d.estimate != null).length;
   return (
     <>
       <div className="heroCopy">
@@ -83,9 +84,10 @@ function Highlight({ item: p }: { item: Product }) {
               <span>–</span>{" "}
               {money(Math.max(...valid.map((x) => x.price!)), p.currency)}
             </div>
-            <Chart lines={data.series} mode="mini" estimates={false} />
+            <Chart lines={data.series} mode="mini" />
             <div className="between dates">
               <span>{shortDate(points[0].day)}</span>
+              {estimatedCount > 0 && <span>◇ {estimatedCount} ngày ước tính</span>}
               <span>{shortDate(points.at(-1)!.day)}</span>
             </div>
           </>
@@ -370,9 +372,8 @@ export default function Catalog() {
         <>
           {data.items.some((p) => p.estimate) && (
             <p className="estimateNote">
-              Giá có dấu ≈ là trung bình của hai ngày liền kề tại cùng cửa hàng.
-              Chưa có quan sát về giá và tình trạng hàng trong ngày này cho các
-              máy đó.
+              Dấu ≈ chỉ giá ước tính. Xem chi tiết để kiểm tra ngày và giá gốc.
+              Chưa có thông tin xác nhận tình trạng hàng trong ngày này cho các máy đó.
             </p>
           )}
           <div className="cards">

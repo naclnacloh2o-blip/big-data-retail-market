@@ -69,35 +69,46 @@ WITH observed AS (
 """
 BASE = OBSERVED + ", catalog AS (SELECT *, NULL AS estimate FROM observed)\n"
 
-# Use the full snapshot before filtering the requested dates. Only a missing
-# calendar day between two real, eligible prices can receive an estimate.
+# Gold provides the estimates. Find the real observations behind them across
+# the full time series, including multi-day gaps and one-sided estimates.
 INTERPOLATED = (
     OBSERVED
     + """
-, catalog AS (
+, prices AS (
+ SELECT offer_id,business_date,observation_id,is_imputed,valid_price AS amount,
+        NULL AS upper_price FROM dashboard_prices WHERE valid_price IS NOT NULL
+ UNION ALL
+ SELECT offer_id,business_date,observation_id,is_imputed,aggregate_low,aggregate_high
+ FROM dashboard_ranges
+), neighbors AS (
+ SELECT *, last_value(observation_id IGNORE NULLS) OVER (
+             PARTITION BY offer_id ORDER BY business_date
+             ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS prev_id,
+           first_value(observation_id IGNORE NULLS) OVER (
+             PARTITION BY offer_id ORDER BY business_date
+             ROWS BETWEEN 1 FOLLOWING AND UNBOUNDED FOLLOWING) AS next_id
+ FROM prices
+ QUALIFY is_imputed
+), catalog AS (
  SELECT *, NULL AS estimate FROM observed
  UNION ALL
  SELECT a.* REPLACE (
-    a.business_date + 1 AS business_date, 'NO_OBSERVATION' AS availability,
+    g.business_date AS business_date, 'NO_OBSERVATION' AS availability,
     NULL AS valid_price, NULL AS price_amount, NULL AS observation_id,
+    NULL AS aggregate_low, NULL AS aggregate_high,
     NULL AS observed_at_utc, NULL AS quality_issue, NULL AS preview_rank,
     NULL AS delta_pct, NULL AS label, NULL AS n, NULL AS median_price,
     NULL AS prior_all_time_min
  ), struct_pack(
-    price := (a.valid_price + b.valid_price) / 2,
-    previous_price := a.valid_price, next_price := b.valid_price,
-    previous_id := a.observation_id, next_id := b.observation_id
+    price := g.amount, upper_price := g.upper_price,
+    previous_price := coalesce(a.valid_price,a.aggregate_low),
+    next_price := coalesce(b.valid_price,b.aggregate_low),
+    previous_high := a.aggregate_high, next_high := b.aggregate_high,
+    previous_day := a.business_date, next_day := b.business_date,
+    previous_id := g.prev_id, next_id := g.next_id
  ) AS estimate
- FROM observed a
- JOIN observed b ON b.business_date = a.business_date + 2
-    AND b.offer_id = a.offer_id AND b.source = a.source
-    AND b.market = a.market AND b.currency = a.currency
-    AND b.local_product_id = a.local_product_id AND b.selection_id = a.selection_id
-    AND (a.network,a.ram,a.storage,a.color,a.seller_raw,a.source_key)
-        IS NOT DISTINCT FROM (b.network,b.ram,b.storage,b.color,b.seller_raw,b.source_key)
- WHERE a.valid_price IS NOT NULL AND b.valid_price IS NOT NULL
-   AND NOT EXISTS (SELECT 1 FROM daily_price g
-                   WHERE g.offer_id = a.offer_id AND g.business_date = a.business_date + 1)
+ FROM neighbors g JOIN observed a ON a.observation_id=g.prev_id
+ LEFT JOIN observed b ON b.observation_id=g.next_id
 )
 """
 )
@@ -141,16 +152,21 @@ def cards(conn, params, related=None):
             "out_of_stock": "availability='OUT_OF_STOCK'",
             "preorder": "availability='PREORDER'",
             "conditional": "series_kind='carrier_installment'",
-            "range": "aggregate_low IS NOT NULL",
+            "range": "series_kind='aggregate_range'",
             "all": "true",
         }[params.availability]
+    )
+    display = (
+        "coalesce(valid_price,estimate.price)"
+        if params.include_estimates
+        else "valid_price"
     )
     sql = (
         (INTERPOLATED if params.include_estimates else BASE)
         + f""", cards AS (
       SELECT * FROM catalog WHERE {" AND ".join(conditions)}
       QUALIFY row_number() OVER(PARTITION BY local_product_id,market,currency
-         ORDER BY valid_price NULLS LAST, estimate IS NOT NULL, offer_id)=1)
+         ORDER BY {display} NULLS LAST, estimate IS NOT NULL, offer_id)=1)
     """
     )
     if related:
@@ -164,13 +180,6 @@ def cards(conn, params, related=None):
            b.product_name_raw,b.local_product_id LIMIT 4""",
             args + [related],
         )
-    # Price filters work on the displayed number after choosing the original
-    # representative. An estimate can never win against a real offer.
-    display = (
-        "coalesce(valid_price,estimate.price)"
-        if params.include_estimates
-        else "valid_price"
-    )
     sql += f", priced AS (SELECT *, {display} AS display_price FROM cards) SELECT * EXCLUDE(display_price) FROM priced WHERE true"
     for v, op in [(params.min_price, ">="), (params.max_price, "<=")]:
         if v is not None:
@@ -222,8 +231,8 @@ def product(conn, market, pid, when):
            ORDER BY (business_date<=?) DESC,business_date DESC)=1)
         SELECT * FROM per_offer
         QUALIFY row_number() OVER (PARTITION BY selection_id
-           ORDER BY (business_date=?) DESC, business_date DESC,valid_price NULLS LAST,offer_id)=1
-        ORDER BY (business_date=?) DESC,valid_price NULLS LAST,storage,color,offer_id""",
+           ORDER BY (business_date=?) DESC, business_date DESC,coalesce(valid_price,estimate.price) NULLS LAST,estimate IS NOT NULL,offer_id)=1
+        ORDER BY (business_date=?) DESC,coalesce(valid_price,estimate.price) NULLS LAST,storage,color,offer_id""",
         [market, pid, when, when, when],
     )
     first(options)
@@ -244,7 +253,7 @@ def offers(conn, market, key, when):
         + """SELECT * FROM catalog WHERE
        (selection_id=? OR offer_id=?)
        QUALIFY row_number() OVER(PARTITION BY offer_id ORDER BY (business_date=?) DESC,business_date DESC)=1
-       ORDER BY (business_date=?) DESC,valid_price NULLS LAST,estimate IS NULL,source,offer_id""",
+       ORDER BY (business_date=?) DESC,coalesce(valid_price,estimate.price) NULLS LAST,estimate IS NOT NULL,source,offer_id""",
         [market, key, key, when, when],
     )
     selected = first(result)

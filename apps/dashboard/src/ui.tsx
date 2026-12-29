@@ -15,6 +15,7 @@ import {
   photo,
   type Product,
   money,
+  priceSpan,
   storage,
   nameOf,
   stores,
@@ -162,8 +163,8 @@ export function Pick({
 export function Price({ p }: { p: Product }) {
   if (p.estimate)
     return (
-      <span className="estimatePrice">
-        ≈ {money(p.estimate.price, p.currency)}
+      <span className={p.estimate.upper_price === null ? "estimatePrice" : "estimatePrice rangeprice"}>
+        ≈ {priceSpan(p.estimate.price, p.estimate.upper_price, p.currency)}
       </span>
     );
   if (p.availability === "NO_OBSERVATION" || p.availability === "OUT_OF_STOCK")

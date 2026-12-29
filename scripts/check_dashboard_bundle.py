@@ -6,8 +6,8 @@ from pathlib import Path
 
 import duckdb
 
-VERSION = "full48_20261228T080609Z"
-DB_HASH = "421cf4218a1670e85d9fd451a4da9e3de572e93aa26fa1df47d88c4a79cbf8de"
+VERSION = "full48_20261229T151805Z"
+DB_HASH = "2696de8e66e585b43df5a3048bcccab556237b3fdbe5904bca2602b47626fc27"
 
 
 def checked_file(base, name, digest):
@@ -39,13 +39,16 @@ def verify(root):
             checked_file(root, path, digest)
         checks = [
             ("VN cards", "SELECT count(*) FROM products_on('2026-12-22','VN')", 114),
-            ("Valid prices", "SELECT count(valid_price) FROM dashboard_prices", 11289),
+            ("VN 11-26 imputed cards", "SELECT count(*) FROM products_on('2026-11-26','VN') WHERE is_imputed", 137),
+            ("Observed valid prices", "SELECT count(valid_price) FILTER (NOT is_imputed) FROM dashboard_prices", 11289),
+            ("Total valid prices", "SELECT count(valid_price) FROM dashboard_prices", 13275),
             ("Anomaly signals", "SELECT count(*) FROM dashboard_prices WHERE label='ANOMALY_DROP'", 39),
             ("Missing images", "SELECT count(*) FROM dashboard_prices WHERE valid_price IS NOT NULL "
                                "AND local_path IS NULL", 0),
-            ("Calendar gap", "SELECT count(*) FROM price_history((SELECT offer_id FROM daily_price "
-                             "WHERE source_key='sku:SM-S741ULGAXAA' LIMIT 1),'2026-11-17','2026-11-19') "
-                             "WHERE day='2026-11-18' AND valid_price IS NULL AND observation_id IS NULL", 1),
+            ("Calendar gap imputed", "SELECT count(*) FROM price_history((SELECT offer_id FROM daily_price "
+                                     "WHERE source_key='sku:SM-S741ULGAXAA' LIMIT 1),'2026-11-17','2026-11-19') "
+                                     "WHERE day='2026-11-18' AND valid_price=524.99 AND is_imputed "
+                                     "AND observation_id IS NULL", 1),
         ]
         for label, sql, expected in checks:
             actual = conn.execute(sql).fetchone()[0]

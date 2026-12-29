@@ -71,6 +71,11 @@ try {
     }
     await page.goto(base);
     await l(width < 600 ? ".hero img" : ".hero canvas").waitFor();
+    if (width >= 600) {
+      await l('.dots button[aria-label="Xem Nubia Neo 5 Max"]').click();
+      await l(".heroChart .dates").getByText("◇ 1 ngày ước tính").waitFor();
+      assert.match(await l(".heroChart .mini").getAttribute("aria-label"), /ước tính/);
+    }
     assert.match(await l(".catalogTitle").innerText(), /114 kết quả/);
     const items = await (await page.request.get(base + "api/products")).json();
     assert.equal(await l(".card").count(), 20);
@@ -176,7 +181,7 @@ try {
     );
     await page.goto(base + "?day=2026-11-26");
     await l(".estimateTag").first().waitFor();
-    assert.match(await l(".catalogTitle").innerText(), /111 kết quả/);
+    assert.match(await l(".catalogTitle").innerText(), /137 kết quả/);
     assert.equal(await l(".card .estimateTag").count(), 20);
     await snap("estimates");
     await l(".card").first().click();

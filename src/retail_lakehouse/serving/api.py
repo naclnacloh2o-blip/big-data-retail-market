@@ -132,13 +132,18 @@ class Filters(BaseModel):
 
 
 class Estimate(BaseModel):
-    """Trung bình hai giá hợp lệ ngay trước và sau ngày thiếu trên cùng chuỗi."""
+    """Giá hoặc khoảng giá ước tính trong Gold và các quan sát dùng để tính."""
 
     price: float
+    upper_price: float | None
     previous_price: float
-    next_price: float
+    next_price: float | None
+    previous_high: float | None
+    next_high: float | None
+    previous_day: date
+    next_day: date | None
     previous_id: str
-    next_id: str
+    next_id: str | None
 
 
 class Record(BaseModel):

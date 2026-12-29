@@ -14,11 +14,11 @@ Nếu chưa giải nén, dùng lệnh sau cho gói trong Downloads. Cờ `-n` gi
 
 ```bash
 mkdir -p .serving
-unzip -n "$HOME/Downloads/Gold_Nhom9_Full48_20261228.zip" -d .serving
-export GOLD_ROOT="$PWD/.serving/Gold_Nhom9_Full48_20261228"
+unzip -n "$HOME/Downloads/Gold_Nhom9_Full48_20261229.zip" -d .
+export GOLD_ROOT="$PWD/Gold_Nhom9_Full48_20261229"
 ```
 
-Nếu đã giải nén ở nơi khác, đổi `GOLD_ROOT` thành đường dẫn tuyệt đối tới thư mục chứa `runs/`. Giữ cả `runs/gold_images/files/` và `runs/gold_local/full48_20261228T080609Z/`.
+Nếu đã giải nén ở nơi khác, đổi `GOLD_ROOT` thành đường dẫn tuyệt đối tới thư mục chứa `runs/`. Giữ cả `runs/gold_images/files/` và `runs/gold_local/full48_20261229T151805Z/`.
 
 ```bash
 uv sync --frozen --extra dev --extra delta
@@ -92,10 +92,10 @@ Mở `http://<IPv4-của-Mac>:8001/` trên Windows. Nếu không vào được, 
 
 ### Xử lý trường thiếu
 
-- Trang tra cứu và gợi ý gửi `include_estimates=true` tới Q-01. Để đối chiếu macro Gold, bỏ tham số này. Q-02, Q-03 và Q-05 luôn trả trường `estimate` riêng. Khi thiếu quan sát ở ngày D, hệ thống tính `(giá D−1 + giá D+1) / 2` bằng hai giá thường hợp lệ trên cùng chuỗi, cùng nguồn, người bán, cấu hình, thị trường và đồng tiền. Truy vấn đọc hai ngày kề trong toàn bộ phiên bản, kể cả khi người xem chỉ chọn D.
-- `estimate.price` chứa kết quả. `previous_price`, `next_price`, `previous_id`, `next_id` cho phép kiểm tra hai đầu vào. Dấu ≈, hình thoi và nét đứt phân biệt giá ước tính. Có thể tắt các điểm này ở phần lịch sử. Ngày giá theo thị trường có thể khác ngày thu thập. Hộp truy vết hiển thị cả hai.
-- Giá quan sát, mã quan sát và hạng tại ngày thiếu vẫn là NULL. Giá thực tế luôn được ưu tiên khi lấy đại diện. Giá ước tính không xác nhận còn hàng và không tham gia xếp hạng, thống kê giá thực, biến động ngày hoặc phát hiện bất thường. Đây là nội suy hồi cứu có sử dụng ngày tiếp theo.
-- Không nội suy khi thiếu liên tiếp, thiếu một đầu vào, đã có quan sát bị loại, hết hàng, ngừng bán, đặt trước, trả góp hay chỉ có khoảng giá. Các thông số RAM, bộ nhớ, mạng và màu thiếu được đánh dấu chưa rõ trong chi tiết. Thiếu định danh cấu hình thì giữ chuỗi riêng theo offer. Chỉ có thể bổ sung các thuộc tính đó khi có bằng chứng xác minh.
+- Trang tra cứu và gợi ý gửi `include_estimates=true` tới Q-01. Bỏ tham số này để chỉ xem dữ liệu quan sát. Q-02, Q-03 và Q-05 cung cấp trường `estimate` riêng.
+- Dashboard đọc các dòng `is_imputed` của Gold 1229. Khi ngày thiếu nằm giữa hai giá hợp lệ, Gold lấy trung bình hai giá ở hai đầu khoảng trống, kể cả khi thiếu nhiều ngày. Nếu chưa có giá hợp lệ sau đó, Gold có thể dùng giá trước đó. Với khoảng giá, Gold xử lý riêng hai cận.
+- `estimate.price` là giá ước tính hoặc cận dưới. `upper_price` là cận trên của khoảng giá. Các trường `previous_day`, `previous_id`, `next_day`, `next_id` cho phép kiểm tra quan sát gốc. Dấu ≈, hình thoi và nét đứt phân biệt giá ước tính. Có thể ẩn các điểm này ở phần lịch sử.
+- Khi bật giá ước tính, thẻ sản phẩm chọn giá thấp nhất và ưu tiên giá thực nếu bằng nhau theo macro `products_on`. Giá ước tính không xác nhận còn hàng và không tham gia xếp hạng, thống kê giá thực, biến động ngày hay phát hiện bất thường.
 
 **Giới hạn bản LOCAL_PREVIEW**. `comparison_eligible=false`, `price_rank=NULL`. `preview_rank` biểu thị so sánh thử nghiệm trên ứng viên. Chưa có `source_map VERIFIED` để kết luận giá rẻ nhất thị trường. Ảnh ở cấp model nên có thể khác màu chọn. Các tín hiệu giảm giá là kết quả thống kê. Đường dẫn cửa hàng phản ánh trang hiện tại, bằng chứng lịch sử nằm ở kho gốc của nhóm.
 
@@ -107,7 +107,7 @@ Giữ riêng mỗi gói đã giải nén trong thư mục bất biến. [version
 # Gói mới phải có cùng hợp đồng LOCAL_PREVIEW và thư mục runs/gold_local/<mã>
 .venv/bin/python -m retail_lakehouse.serving.versions "$NEW_GOLD_ROOT" --version "$NEW_GOLD_VERSION"
 # Quay lại gói Full48 đã kiểm tra
-.venv/bin/python -m retail_lakehouse.serving.versions "$GOLD_ROOT" --version full48_20261228T080609Z
+.venv/bin/python -m retail_lakehouse.serving.versions "$GOLD_ROOT" --version full48_20261229T151805Z
 ```
 
 Chạy `scripts/check_dashboard_bundle.py` cho đúng bản Full48 bàn giao vì script có mã băm cố định. Gói khác phải có manifest tương ứng. Không ghi dữ liệu vào Git. Giữ `.serving/`, ảnh chụp, tệp ZIP, DuckDB, `node_modules/` và `dist/` ngoài phần commit.

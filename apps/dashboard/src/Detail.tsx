@@ -18,6 +18,7 @@ import {
   storage,
   colorName,
   money,
+  priceSpan,
   dateVN,
   shortDate,
   shift,
@@ -28,26 +29,26 @@ import { Chart } from "./Chart";
 import { Pending, Photo, Price, Card, DateField, Empty } from "./ui";
 
 function EstimateBasis({
-  day,
   estimate,
   currency,
 }: {
-  day: string;
   estimate: Estimate;
   currency: string | null;
 }) {
   const { inspect } = useApp();
   return (
     <div className="estimateBasis">
-      <span>Giá hai ngày liền kề</span>
+      <span>{estimate.next_id ? "Hai giá dùng để tính trung bình" : "Giá gần nhất trước đó"}</span>
       <button onClick={() => inspect(estimate.previous_id)}>
-        {shortDate(shift(day, -1))} · {money(estimate.previous_price, currency)}{" "}
+        {shortDate(estimate.previous_day)} · {priceSpan(estimate.previous_price, estimate.previous_high, currency)}{" "}
         <ScanSearch size={14} />
       </button>
-      <button onClick={() => inspect(estimate.next_id)}>
-        {shortDate(shift(day, 1))} · {money(estimate.next_price, currency)}{" "}
-        <ScanSearch size={14} />
-      </button>
+      {estimate.next_id && estimate.next_day && (
+        <button onClick={() => inspect(estimate.next_id!)}>
+          {shortDate(estimate.next_day)} · {priceSpan(estimate.next_price, estimate.next_high, currency)}{" "}
+          <ScanSearch size={14} />
+        </button>
+      )}
     </div>
   );
 }
@@ -131,7 +132,6 @@ function StoreRow({
       </div>
       {p.estimate && (
         <EstimateBasis
-          day={p.business_date}
           estimate={p.estimate}
           currency={p.currency}
         />
@@ -229,7 +229,7 @@ function Timeline({ selection, range }: { selection: string; range: boolean }) {
             Hiện {estimatedCount} điểm ước tính
           </label>
           <span>
-            ◇ là trung bình giá của ngày liền trước và liền sau. Bảng thống kê
+            ◇ là giá ước tính của Gold. Bảng thống kê
             chỉ tính giá đã quan sát.
           </span>
         </div>
@@ -293,10 +293,9 @@ function Timeline({ selection, range }: { selection: string; range: boolean }) {
                     <div className="audit">
                       <span>{dateVN(p.day)}</span>
                       <span>Ước tính</span>
-                      <b>≈ {money(p.estimate.price, l.currency)}</b>
+                      <b>≈ {priceSpan(p.estimate.price, p.estimate.upper_price, l.currency)}</b>
                     </div>
                     <EstimateBasis
-                      day={p.day}
                       estimate={p.estimate}
                       currency={l.currency}
                     />
@@ -397,8 +396,9 @@ function OfferView({
           </div>
           {lead?.estimate && (
             <p className="dim">
-              Trung bình cộng giá tại {stores[lead.source]} ngày{" "}
-              {shortDate(shift(day, -1))} và {shortDate(shift(day, 1))}. Chưa rõ
+              {lead.estimate.next_day
+                ? `Trung bình giá tại ${stores[lead.source]} ngày ${shortDate(lead.estimate.previous_day)} và ${shortDate(lead.estimate.next_day)}.`
+                : `Dùng giá tại ${stores[lead.source]} ngày ${shortDate(lead.estimate.previous_day)} vì chưa có giá hợp lệ sau đó.`} Chưa rõ
               tình trạng hàng ngày {shortDate(day)}.
             </p>
           )}
