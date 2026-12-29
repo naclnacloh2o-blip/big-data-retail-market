@@ -52,7 +52,7 @@ function SearchBar() {
   }, [text]);
   const result = useApi<Page>(
     "products",
-    { q: query, business_date: day, page_size: "6" },
+    { q: query, business_date: day, page_size: "6", include_estimates: "true" },
     !!query && focused,
   );
   const items = result.data?.items || [];
@@ -132,7 +132,10 @@ function SearchBar() {
               <Photo id={p.image_id} />
               <span>
                 {nameOf(p)} {storage(p.storage)}
-                <small>{stores[p.source]}</small>
+                <small>
+                  {stores[p.source]}
+                  {p.estimate && " · Ước tính"}
+                </small>
               </span>
               <b>
                 <Price p={p} />
@@ -247,7 +250,9 @@ function Evidence({ id, close }: { id: string; close: () => void }) {
         {r ? (
           <>
             <p>
-              {stores[r.source]} · Thu ngày {dateVN(r.crawl_date)}
+              {stores[r.source]}
+              {r.business_date && " · Giá ngày " + dateVN(r.business_date)}
+              {" · Thu thập ngày " + dateVN(r.crawl_date)}
             </p>
             {[
               "observation_id",

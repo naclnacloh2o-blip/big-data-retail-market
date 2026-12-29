@@ -82,6 +82,7 @@ class Evidence(BaseModel):
     evidence_locator: str | None
     product_url: str
     crawl_date: date
+    business_date: date | None
     data_version: str
     raw_available: bool
 
@@ -90,6 +91,9 @@ class Filters(BaseModel):
     model_config = ConfigDict(extra="forbid")
     market: Market = "VN"
     business_date: date | None = None
+    include_estimates: bool = Field(
+        False, description="Hiện thêm giá ước tính cho ngày thiếu quan sát."
+    )
     q: str = Field("", max_length=100)
     brand: str | None = Field(None, max_length=60)
     color: str | None = Field(None, max_length=80)
@@ -127,6 +131,16 @@ class Filters(BaseModel):
         return self
 
 
+class Estimate(BaseModel):
+    """Trung bình hai giá hợp lệ ngay trước và sau ngày thiếu trên cùng chuỗi."""
+
+    price: float
+    previous_price: float
+    next_price: float
+    previous_id: str
+    next_id: str
+
+
 class Record(BaseModel):
     model_config = ConfigDict(extra="allow")
     local_product_id: str
@@ -147,6 +161,7 @@ class Record(BaseModel):
     market: Market
     availability: str
     valid_price: float | None
+    estimate: Estimate | None = None
     image_id: str | None
     brand: str | None
     family: str | None
@@ -182,6 +197,7 @@ class Offers(BaseModel):
 class Point(BaseModel):
     day: date
     price: float | None
+    estimate: Estimate | None
     observation_id: str | None
     availability: str
     quality_issue: str | None
@@ -390,8 +406,10 @@ def evidence(observation_id: str, c: Conn, snap: Snap) -> Evidence:
             c,
             """SELECT observation_id,request_id,raw_sha256,evidence_locator,
          source,source_key,product_url,observed_at_utc,crawl_date,parser_version,market,price_raw,
-         currency,availability,quality_issue,match_status,binding_reason,spec_locators_json
-         FROM observation_bindings where observation_id=?""",
+         currency,availability,quality_issue,match_status,binding_reason,spec_locators_json,business_date
+         FROM observation_bindings
+         LEFT JOIN (SELECT observation_id,business_date FROM daily_price) USING(observation_id)
+         WHERE observation_id=?""",
             [observation_id],
         )
     )

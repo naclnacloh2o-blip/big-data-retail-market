@@ -160,6 +160,12 @@ export function Pick({
   );
 }
 export function Price({ p }: { p: Product }) {
+  if (p.estimate)
+    return (
+      <span className="estimatePrice">
+        ≈ {money(p.estimate.price, p.currency)}
+      </span>
+    );
   if (p.availability === "NO_OBSERVATION" || p.availability === "OUT_OF_STOCK")
     return <span className="unavailable">{status[p.availability]}</span>;
   if (p.aggregate_low !== null)
@@ -210,6 +216,7 @@ export function Card({ p }: { p: Product }) {
     <button className="card panel" onClick={() => open(p)}>
       <div className="cardimage">
         <Photo id={p.image_id} alt={nameOf(p)} lazy />
+        {p.estimate && <span className="tag estimateTag">Ước tính</span>}
         {label && (
           <span className={"tag " + (drop ? "hot" : "")}>
             <TrendingDown size={14} />

@@ -41,7 +41,7 @@ Script dùng phiên bản đã công bố. Lần đầu khi chưa có con trỏ,
 
 1. Mở trang chủ VN ngày 22/12/2026. Đổi màu hoặc dung lượng của Galaxy Z Fold8 Ultra để xem giá và lịch sử thay đổi.
 2. Mở [iPhone 17 Tím Oải Hương ngày 14/12](http://127.0.0.1:8000/?day=2026-12-14&product=p_426320f91b13f21e61c14d6d&variant=v_d6b3f0c293eecde628a69b10). Đối chiếu ba nguồn. FPT Shop thiếu mạng nên được tách riêng. Bấm tên cửa hàng trên chú giải biểu đồ để ẩn hoặc hiện đường giá.
-3. Xem ngày 26/11 trong **Quan sát theo ngày**. Giá trống và đường biểu diễn bị ngắt. Chọn một quan sát có giá để mở truy vết.
+3. Xem [ngày 26/11](http://127.0.0.1:8000/?day=2026-11-26) và chọn máy có nhãn **Ước tính**. Mở **Quan sát theo ngày** để xem hai giá dùng tính trung bình. Bỏ chọn **Hiện điểm ước tính** để xem các khoảng đứt trên biểu đồ.
 4. Sang **Phân tích biến động**, thử lọc hãng, nguồn, thay cửa sổ 30/45 và bấm **Truy vết dữ liệu**. Chọn Hoa Kỳ hoặc Hàn Quốc để xem tiền tệ và khoảng giá Apple.
 
 ## Xem từ Windows qua Tailscale hoặc LAN
@@ -88,7 +88,14 @@ Mở `http://<IPv4-của-Mac>:8001/` trên Windows. Nếu không vào được, 
 | `/api/meta` | Phiên bản, thị trường, tiền tệ, lịch ngày có thật, giá trị bộ lọc. |
 | `/api/health` | Tình trạng đọc DuckDB, số dòng ngày, phiên bản và chế độ. |
 
-Ảnh được lấy bằng `/api/images/{sha}` theo danh sách tệp đã xác minh. Không nhận đường dẫn từ trình duyệt. Danh mục loại các trang thiếu dòng máy và liên kết có cờ `offer_url_mismatch`. Khoảng giá từ `dashboard_ranges` và trả góp nhà mạng được gắn nhãn riêng. Bộ lọc khoảng tiền áp dụng cho giá thường hợp lệ.
+Ảnh được lấy bằng `/api/images/{sha}` theo danh sách tệp đã xác minh. Không nhận đường dẫn từ trình duyệt. Danh mục loại các trang thiếu dòng máy và liên kết có cờ `offer_url_mismatch`. Khoảng giá từ `dashboard_ranges` và trả góp nhà mạng được gắn nhãn riêng. Bộ lọc khoảng tiền áp dụng cho giá hiển thị, gồm giá ước tính khi bật nội suy.
+
+### Xử lý trường thiếu
+
+- Trang tra cứu và gợi ý gửi `include_estimates=true` tới Q-01. Để đối chiếu macro Gold, bỏ tham số này. Q-02, Q-03 và Q-05 luôn trả trường `estimate` riêng. Khi thiếu quan sát ở ngày D, hệ thống tính `(giá D−1 + giá D+1) / 2` bằng hai giá thường hợp lệ trên cùng chuỗi, cùng nguồn, người bán, cấu hình, thị trường và đồng tiền. Truy vấn đọc hai ngày kề trong toàn bộ phiên bản, kể cả khi người xem chỉ chọn D.
+- `estimate.price` chứa kết quả. `previous_price`, `next_price`, `previous_id`, `next_id` cho phép kiểm tra hai đầu vào. Dấu ≈, hình thoi và nét đứt phân biệt giá ước tính. Có thể tắt các điểm này ở phần lịch sử. Ngày giá theo thị trường có thể khác ngày thu thập. Hộp truy vết hiển thị cả hai.
+- Giá quan sát, mã quan sát và hạng tại ngày thiếu vẫn là NULL. Giá thực tế luôn được ưu tiên khi lấy đại diện. Giá ước tính không xác nhận còn hàng và không tham gia xếp hạng, thống kê giá thực, biến động ngày hoặc phát hiện bất thường. Đây là nội suy hồi cứu có sử dụng ngày tiếp theo.
+- Không nội suy khi thiếu liên tiếp, thiếu một đầu vào, đã có quan sát bị loại, hết hàng, ngừng bán, đặt trước, trả góp hay chỉ có khoảng giá. Các thông số RAM, bộ nhớ, mạng và màu thiếu được đánh dấu chưa rõ trong chi tiết. Thiếu định danh cấu hình thì giữ chuỗi riêng theo offer. Chỉ có thể bổ sung các thuộc tính đó khi có bằng chứng xác minh.
 
 **Giới hạn bản LOCAL_PREVIEW**. `comparison_eligible=false`, `price_rank=NULL`. `preview_rank` biểu thị so sánh thử nghiệm trên ứng viên. Chưa có `source_map VERIFIED` để kết luận giá rẻ nhất thị trường. Ảnh ở cấp model nên có thể khác màu chọn. Các tín hiệu giảm giá là kết quả thống kê. Đường dẫn cửa hàng phản ánh trang hiện tại, bằng chứng lịch sử nằm ở kho gốc của nhóm.
 

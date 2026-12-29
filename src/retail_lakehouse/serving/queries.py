@@ -52,8 +52,8 @@ def interval(conn, market, start, end, full=False):
     return start, end
 
 
-BASE = """
-WITH catalog AS (
+OBSERVED = """
+WITH observed AS (
  SELECT d.local_product_id, d.variant_candidate_id, d.offer_id, d.business_date,
         d.market,d.currency,d.brand,d.family,d.product_name_raw,d.network,d.ram,d.storage,
         d.color,d.color_raw,d.source,d.seller_raw,d.source_key,d.series_kind,d.offer_kind,
@@ -67,9 +67,43 @@ WITH catalog AS (
  WHERE d.market=? AND (d.series_kind IN ('regular','carrier_installment') OR r.offer_id IS NOT NULL)
 )
 """
+BASE = OBSERVED + ", catalog AS (SELECT *, NULL AS estimate FROM observed)\n"
+
+# Use the full snapshot before filtering the requested dates. Only a missing
+# calendar day between two real, eligible prices can receive an estimate.
+INTERPOLATED = (
+    OBSERVED
+    + """
+, catalog AS (
+ SELECT *, NULL AS estimate FROM observed
+ UNION ALL
+ SELECT a.* REPLACE (
+    a.business_date + 1 AS business_date, 'NO_OBSERVATION' AS availability,
+    NULL AS valid_price, NULL AS price_amount, NULL AS observation_id,
+    NULL AS observed_at_utc, NULL AS quality_issue, NULL AS preview_rank,
+    NULL AS delta_pct, NULL AS label, NULL AS n, NULL AS median_price,
+    NULL AS prior_all_time_min
+ ), struct_pack(
+    price := (a.valid_price + b.valid_price) / 2,
+    previous_price := a.valid_price, next_price := b.valid_price,
+    previous_id := a.observation_id, next_id := b.observation_id
+ ) AS estimate
+ FROM observed a
+ JOIN observed b ON b.business_date = a.business_date + 2
+    AND b.offer_id = a.offer_id AND b.source = a.source
+    AND b.market = a.market AND b.currency = a.currency
+    AND b.local_product_id = a.local_product_id AND b.selection_id = a.selection_id
+    AND (a.network,a.ram,a.storage,a.color,a.seller_raw,a.source_key)
+        IS NOT DISTINCT FROM (b.network,b.ram,b.storage,b.color,b.seller_raw,b.source_key)
+ WHERE a.valid_price IS NOT NULL AND b.valid_price IS NOT NULL
+   AND NOT EXISTS (SELECT 1 FROM daily_price g
+                   WHERE g.offer_id = a.offer_id AND g.business_date = a.business_date + 1)
+)
+"""
+)
 SORT = {
-    "price_asc": "valid_price ASC NULLS LAST",
-    "price_desc": "valid_price DESC NULLS LAST",
+    "price_asc": "display_price ASC NULLS LAST",
+    "price_desc": "display_price DESC NULLS LAST",
     "change_asc": "delta_pct ASC NULLS LAST",
     "change_desc": "delta_pct DESC NULLS LAST",
     "name_asc": "product_name_raw",
@@ -101,7 +135,7 @@ def cards(conn, params, related=None):
         args.append(term)
     conditions.append(
         {
-            "available": "(valid_price IS NOT NULL OR (aggregate_low IS NOT NULL AND availability!='OUT_OF_STOCK'))",
+            "available": "(valid_price IS NOT NULL OR estimate IS NOT NULL OR (aggregate_low IS NOT NULL AND availability!='OUT_OF_STOCK'))",
             "in_stock": "valid_price IS NOT NULL",
             "discontinued": "availability='DISCONTINUED'",
             "out_of_stock": "availability='OUT_OF_STOCK'",
@@ -112,11 +146,11 @@ def cards(conn, params, related=None):
         }[params.availability]
     )
     sql = (
-        BASE
+        (INTERPOLATED if params.include_estimates else BASE)
         + f""", cards AS (
       SELECT * FROM catalog WHERE {" AND ".join(conditions)}
       QUALIFY row_number() OVER(PARTITION BY local_product_id,market,currency
-         ORDER BY valid_price NULLS LAST,offer_id)=1)
+         ORDER BY valid_price NULLS LAST, estimate IS NOT NULL, offer_id)=1)
     """
     )
     if related:
@@ -130,10 +164,17 @@ def cards(conn, params, related=None):
            b.product_name_raw,b.local_product_id LIMIT 4""",
             args + [related],
         )
-    sql += "select * from cards where true"
+    # Price filters work on the displayed number after choosing the original
+    # representative. An estimate can never win against a real offer.
+    display = (
+        "coalesce(valid_price,estimate.price)"
+        if params.include_estimates
+        else "valid_price"
+    )
+    sql += f", priced AS (SELECT *, {display} AS display_price FROM cards) SELECT * EXCLUDE(display_price) FROM priced WHERE true"
     for v, op in [(params.min_price, ">="), (params.max_price, "<=")]:
         if v is not None:
-            sql += f" AND valid_price {op} ?"
+            sql += f" AND display_price {op} ?"
             args.append(v)
     sql += f" ORDER BY {SORT[params.sort]}, product_name_raw, local_product_id"
     results = rows(conn, sql, args)
@@ -152,6 +193,7 @@ def mask_other_days(records, when):
         if item["business_date"] != when:
             for k in (
                 "valid_price",
+                "estimate",
                 "price_amount",
                 "preview_rank",
                 "delta_pct",
@@ -173,7 +215,7 @@ def product(conn, market, pid, when):
     # Keep only observed combinations. An offer may have a candidate on some dates only.
     options = rows(
         conn,
-        BASE
+        INTERPOLATED
         + """, per_offer as (
         SELECT * FROM catalog WHERE local_product_id=?
         QUALIFY row_number() OVER (PARTITION BY offer_id
@@ -198,11 +240,11 @@ def product(conn, market, pid, when):
 def offers(conn, market, key, when):
     result = rows(
         conn,
-        BASE
+        INTERPOLATED
         + """SELECT * FROM catalog WHERE
        (selection_id=? OR offer_id=?)
        QUALIFY row_number() OVER(PARTITION BY offer_id ORDER BY (business_date=?) DESC,business_date DESC)=1
-       ORDER BY (business_date=?) DESC,valid_price NULLS LAST,source,offer_id""",
+       ORDER BY (business_date=?) DESC,valid_price NULLS LAST,estimate IS NULL,source,offer_id""",
         [market, key, key, when, when],
     )
     selected = first(result)
@@ -212,9 +254,10 @@ def offers(conn, market, key, when):
     if selected["variant_candidate_id"] and selected["family"] and selected["color"]:
         separate = rows(
             conn,
-            BASE
+            INTERPOLATED
             + """select * from catalog where business_date=? and brand=? and family=?
-             and storage=? and color=? and variant_candidate_id is null and valid_price is not null
+             and storage=? and color=? and variant_candidate_id is null
+             and (valid_price is not null or estimate is not null)
              and network is null and (ram is null or ram=?) order by source,offer_id""",
             [
                 market,
@@ -250,9 +293,9 @@ def series(conn, market, key, start, end, window, sources, summary=False):
            min(price) minimum,max(price) maximum,round(avg(price),2) average,
            case when count(price)=0 then 'NO_VALID_PRICE' end as reason from points"""
         sql = (
-            BASE
+            (BASE if summary else INTERPOLATED)
             + """, points as (
-        SELECT t.dt::date as day,d.valid_price price,d.observation_id,d.quality_issue,d.delta_pct,
+        SELECT t.dt::date as day,d.valid_price price,d.estimate,d.observation_id,d.quality_issue,d.delta_pct,
             coalesce(d.availability,'NO_OBSERVATION') availability,d.aggregate_low,d.aggregate_high,
             s.median_price,s.q1-1.5*(s.q3-s.q1) threshold,s.n
         FROM generate_series(?::date,?::date,interval 1 day) t(dt)

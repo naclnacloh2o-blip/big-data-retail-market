@@ -1915,3 +1915,53 @@ dialog p {
     white-space: normal;
   }
 }
+
+.estimatePrice {
+  color: #85510c;
+}
+.tag.estimateTag,
+.estimateNote,
+.auditEstimate {
+  background: #fff7e6;
+  color: #77480c;
+}
+.estimateNote,
+.estimateBasis {
+  display: flex;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 12px;
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+.estimateNote {
+  margin: 10px 0 14px;
+}
+.estimateNote label {
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.estimateNote input {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+.estimateBasis {
+  grid-column: 1/-1;
+  background: #fffbf3;
+  color: #77480c;
+}
+.estimateBasis button {
+  padding: 2px 0;
+  color: #00675c;
+  border-bottom: 1px dotted currentColor;
+}
+.auditEstimate .audit {
+  color: inherit;
+  cursor: default;
+  flex-wrap: wrap;
+}

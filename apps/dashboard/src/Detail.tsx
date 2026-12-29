@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import {
   type Product,
+  type Estimate,
   type Line,
   type Stat,
   useApp,
@@ -18,12 +19,38 @@ import {
   colorName,
   money,
   dateVN,
+  shortDate,
   shift,
   stores,
   status,
 } from "./data";
 import { Chart } from "./Chart";
 import { Pending, Photo, Price, Card, DateField, Empty } from "./ui";
+
+function EstimateBasis({
+  day,
+  estimate,
+  currency,
+}: {
+  day: string;
+  estimate: Estimate;
+  currency: string | null;
+}) {
+  const { inspect } = useApp();
+  return (
+    <div className="estimateBasis">
+      <span>Giá hai ngày liền kề</span>
+      <button onClick={() => inspect(estimate.previous_id)}>
+        {shortDate(shift(day, -1))} · {money(estimate.previous_price, currency)}{" "}
+        <ScanSearch size={14} />
+      </button>
+      <button onClick={() => inspect(estimate.next_id)}>
+        {shortDate(shift(day, 1))} · {money(estimate.next_price, currency)}{" "}
+        <ScanSearch size={14} />
+      </button>
+    </div>
+  );
+}
 
 function StoreRow({
   item: p,
@@ -52,7 +79,12 @@ function StoreRow({
         )}
       </div>
       <div className="rowStatus">
-        {p.aggregate_low !== null ? "Khoảng giá" : status[p.availability]}
+        {p.estimate
+          ? "Ước tính"
+          : p.aggregate_low !== null
+            ? "Khoảng giá"
+            : status[p.availability]}
+        {p.estimate && <small>Thiếu quan sát</small>}
         {p.preview_rank != null && !separate && (
           <small>Hạng thử nghiệm {p.preview_rank}</small>
         )}
@@ -97,12 +129,20 @@ function StoreRow({
           </a>
         )}
       </div>
+      {p.estimate && (
+        <EstimateBasis
+          day={p.business_date}
+          estimate={p.estimate}
+          currency={p.currency}
+        />
+      )}
     </div>
   );
 }
 function Timeline({ selection, range }: { selection: string; range: boolean }) {
   const { day, info, inspect } = useApp();
   const [period, choose] = useState("30");
+  const [estimates, setEstimates] = useState(true);
   const [custom, set] = useState([info.first_day, day]);
   const from =
     period === "custom"
@@ -123,6 +163,11 @@ function Timeline({ selection, range }: { selection: string; range: boolean }) {
     args,
   );
   const lines = history.data?.series;
+  const estimatedCount =
+    lines?.reduce(
+      (count, l) => count + l.points.filter((p) => p.estimate).length,
+      0,
+    ) ?? 0;
   const any = lines?.some((l) =>
     l.points.some((p) => p.price !== null || p.aggregate_low !== null),
   );
@@ -171,12 +216,28 @@ function Timeline({ selection, range }: { selection: string; range: boolean }) {
       )}
       <p className="dim">
         {dateVN(args.date_from)} – {dateVN(args.date_to)} · {info.currency} ·
-        Bấm điểm giá để truy vết. Khoảng đứt là ngày thiếu giá hợp lệ.
+        Bấm điểm giá đã quan sát để truy vết.
       </p>
+      {estimatedCount > 0 && (
+        <div className="estimateNote">
+          <label>
+            <input
+              type="checkbox"
+              checked={estimates}
+              onChange={(e) => setEstimates(e.target.checked)}
+            />
+            Hiện {estimatedCount} điểm ước tính
+          </label>
+          <span>
+            ◇ là trung bình giá của ngày liền trước và liền sau. Bảng thống kê
+            chỉ tính giá đã quan sát.
+          </span>
+        </div>
+      )}
       {!lines ? (
         <Pending error={history.error} />
-      ) : any ? (
-        <Chart lines={lines} />
+      ) : any || (estimates && estimatedCount > 0) ? (
+        <Chart lines={lines} estimates={estimates} />
       ) : (
         <Empty>Không có giá hợp lệ trong khoảng này.</Empty>
       )}
@@ -226,25 +287,40 @@ function Timeline({ selection, range }: { selection: string; range: boolean }) {
           {lines.map((l) => (
             <div key={l.offer_id}>
               <h3>{stores[l.source]}</h3>
-              {l.points.map((p) => (
-                <button
-                  className="audit"
-                  disabled={!p.observation_id}
-                  key={p.day}
-                  onClick={() => inspect(p.observation_id!)}
-                >
-                  <span>{dateVN(p.day)}</span>
-                  <span>{status[p.availability]}</span>
-                  <b>
-                    {p.aggregate_low !== null
-                      ? money(p.aggregate_low, l.currency) +
-                        " – " +
-                        money(p.aggregate_high, l.currency)
-                      : money(p.price, l.currency)}
-                  </b>
-                  <ScanSearch size={16} />
-                </button>
-              ))}
+              {l.points.map((p) =>
+                estimates && p.estimate ? (
+                  <div className="auditEstimate" key={p.day}>
+                    <div className="audit">
+                      <span>{dateVN(p.day)}</span>
+                      <span>Ước tính</span>
+                      <b>≈ {money(p.estimate.price, l.currency)}</b>
+                    </div>
+                    <EstimateBasis
+                      day={p.day}
+                      estimate={p.estimate}
+                      currency={l.currency}
+                    />
+                  </div>
+                ) : (
+                  <button
+                    className="audit"
+                    disabled={!p.observation_id}
+                    key={p.day}
+                    onClick={() => inspect(p.observation_id!)}
+                  >
+                    <span>{dateVN(p.day)}</span>
+                    <span>{status[p.availability]}</span>
+                    <b>
+                      {p.aggregate_low !== null
+                        ? money(p.aggregate_low, l.currency) +
+                          " – " +
+                          money(p.aggregate_high, l.currency)
+                        : money(p.price, l.currency)}
+                    </b>
+                    <ScanSearch size={16} />
+                  </button>
+                ),
+              )}
             </div>
           ))}
         </details>
@@ -280,8 +356,9 @@ function OfferView({
         : v.series_kind === "regular"
           ? "Chưa rõ RAM"
           : null,
-      storage(v.storage),
-      v.network,
+      storage(v.storage) ||
+        (v.series_kind === "regular" ? "Chưa rõ dung lượng" : null),
+      v.network || (v.series_kind === "regular" ? "Chưa rõ mạng" : null),
     ]
       .filter(Boolean)
       .join(" · ") || "Theo nguồn";
@@ -311,11 +388,20 @@ function OfferView({
           <small>Ảnh minh họa theo mẫu máy, màu sắc có thể khác.</small>
         </div>
         <div className="buy">
-          <div className="eyebrow">Giá ngày {dateVN(day)}</div>
+          <div className="eyebrow">
+            {lead?.estimate ? "Giá ước tính ngày" : "Giá ngày"} {dateVN(day)}
+          </div>
           <h1>{nameOf(p)}</h1>
           <div className="price">
             {lead ? <Price p={lead} /> : error ? "—" : "…"}
           </div>
+          {lead?.estimate && (
+            <p className="dim">
+              Trung bình cộng giá tại {stores[lead.source]} ngày{" "}
+              {shortDate(shift(day, -1))} và {shortDate(shift(day, 1))}. Chưa rõ
+              tình trạng hàng ngày {shortDate(day)}.
+            </p>
+          )}
           <h4>Cấu hình</h4>
           <div className="chips">
             {configs.map((k) => (

@@ -175,8 +175,17 @@ try {
       document.querySelector(".reportHeader")?.textContent.includes("Hoàng Hà"),
     );
     await page.goto(base + "?day=2026-11-26");
-    await l(".empty").waitFor();
-    assert.equal(await l(".card").count(), 0);
+    await l(".estimateTag").first().waitFor();
+    assert.match(await l(".catalogTitle").innerText(), /111 kết quả/);
+    assert.equal(await l(".card .estimateTag").count(), 20);
+    await snap("estimates");
+    await l(".card").first().click();
+    await l(".storeRow .estimateBasis button").first().waitFor();
+    assert.match(await l(".buy .eyebrow").textContent(), /ước tính/);
+    await l(".storeRow .estimateBasis button").first().click();
+    await l("dialog code").first().waitFor();
+    assert.match(await l("dialog").innerText(), /25\/11\/2026/);
+    await page.keyboard.press("Escape");
     await l(".region select").selectOption("US");
     await btn("Apple").click();
     await l(".rangeprice").first().waitFor();
@@ -195,10 +204,18 @@ try {
     await l(".storeRow").first().waitFor();
     assert.match(await l(".buy .price").innerText(), /499,99 USD/);
     await l(".timeline details summary").click();
-    assert.match(
-      await l(".audit").filter({ hasText: "18/11/2026" }).first().innerText(),
-      /Thiếu quan sát/,
-    );
+    const missing = l(".audit").filter({ hasText: "18/11/2026" }).first();
+    assert.match(await missing.innerText(), /Ước tính[\s\S]*524,99 USD/);
+    await l(".timeline .estimateNote input").uncheck();
+    assert.match(await missing.innerText(), /Thiếu quan sát/);
+    await l(".timeline .estimateNote input").check();
+    assert.match(await missing.innerText(), /524,99 USD/);
+    await l(".timeline details summary").click();
+    await l(".timeline").scrollIntoViewIfNeeded();
+    await settle();
+    await l(".timeline").screenshot({
+      path: dir + "samsung-" + width + "x" + height + ".png",
+    });
     await page.goto(base + "?availability=out_of_stock");
     await l(".card").first().waitFor();
     assert(

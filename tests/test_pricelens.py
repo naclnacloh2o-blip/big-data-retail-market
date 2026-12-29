@@ -399,3 +399,85 @@ def test_discontinued_keeps_evidence_without_a_price(client):
     ).json()["series"][0]["points"][0]
     assert point["availability"] == "DISCONTINUED"
     assert point["price"] is None and point["observation_id"] == item["observation_id"]
+
+
+def test_interpolation_uses_both_neighbours_outside_selected_range(client):
+    offer = "ce84bb9b2d46edb083ffc8d02563ee91"
+    url = f"/api/variants/{offer}/history?market=US&date_from=2026-11-18&date_to=2026-11-18"
+    points = client.get(url).json()["series"][0]["points"]
+    assert len(points) == 1
+    p = points[0]
+    e = p["estimate"]
+    assert (e["previous_price"], e["next_price"], e["price"]) == (
+        549.99,
+        499.99,
+        524.99,
+    )
+    assert p["price"] is p["observation_id"] is p["delta_pct"] is None
+    assert p["availability"] == "NO_OBSERVATION"
+    for side, expected in [("previous", "2026-11-17"), ("next", "2026-11-19")]:
+        evidence = client.get("/api/evidence/" + e[side + "_id"]).json()
+        assert evidence["source_key"] == "sku:SM-S741ULGAXAA"
+        assert evidence["business_date"] == expected
+        assert (
+            evidence["crawl_date"] != expected
+        )  # US business day precedes the crawl partition
+
+
+def test_estimates_do_not_rank_or_fill_other_fields(client):
+    path = "/api/products?business_date=2026-11-26&include_estimates=true"
+    assert client.get(path).json()["total"] == 111
+    filtered = client.get(path + "&max_price=10000000&sort=price_desc").json()["items"]
+    prices = [r["estimate"]["price"] for r in filtered]
+    assert prices and max(prices) <= 10000000 and prices == sorted(prices, reverse=True)
+    assert client.get(path + "&availability=in_stock").json()["total"] == 0
+    data = client.get(f"/api/variants/{VN}/offers?business_date=2026-11-26").json()
+    stores = {x["source"]: x for x in data["items"] + data["unranked"]}
+    assert stores["hoangha"]["estimate"]["price"] == 27990000
+    assert stores["fptshop"]["estimate"]["price"] == 27990000
+    assert stores["fptshop"]["network"] is None
+    assert stores["cellphones"]["estimate"] is None
+    for record in stores.values():
+        assert all(
+            record[k] is None
+            for k in (
+                "valid_price",
+                "price_amount",
+                "observation_id",
+                "preview_rank",
+                "delta_pct",
+                "observed_at_utc",
+                "label",
+            )
+        )
+
+
+def test_every_estimate_is_an_isolated_missing_day(db):
+    from retail_lakehouse.serving.queries import INTERPOLATED
+
+    # Check all interpolation results against the next real row of each offer.
+    for market, expected in (("VN", 297), ("US", 612), ("KR", 110)):
+        actual = db.execute(
+            INTERPOLATED
+            + """
+            select offer_id,business_date,estimate.price,estimate.previous_id,estimate.next_id
+            from catalog where estimate is not null order by 1,2""",
+            [market],
+        ).fetchall()
+        direct = db.execute(
+            """
+            with pairs as (
+              select offer_id,business_date,valid_price,observation_id,
+                lead(observation_id) over w next_id,lead(business_date) over w next_date,
+                lead(valid_price) over w next_price
+              from daily_price where market=?
+              window w as (partition by offer_id order by business_date)
+            )
+            select offer_id,business_date+1,(valid_price+next_price)/2,observation_id,next_id
+            from pairs where next_date=business_date+2 and valid_price is not null
+              and next_price is not null order by 1,2
+            """,
+            [market],
+        ).fetchall()
+        assert len(actual) == expected
+        assert actual == direct

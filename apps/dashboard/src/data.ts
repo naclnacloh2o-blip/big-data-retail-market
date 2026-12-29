@@ -2,6 +2,13 @@ import { createContext, useContext } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 export type Params = Record<string, string>;
+export interface Estimate {
+  price: number;
+  previous_price: number;
+  next_price: number;
+  previous_id: string;
+  next_id: string;
+}
 export interface Product {
   local_product_id: string;
   selection_id: string;
@@ -30,6 +37,7 @@ export interface Product {
   series_kind: string;
   price_amount: string | null;
   valid_price: number | null;
+  estimate: Estimate | null;
   delta_pct: number | null;
   aggregate_low: number | null;
   aggregate_high: number | null;
@@ -52,6 +60,7 @@ export interface Page {
 export interface Point {
   day: string;
   price: number | null;
+  estimate: Estimate | null;
   availability: string;
   observation_id: string | null;
   median_price: number | null;

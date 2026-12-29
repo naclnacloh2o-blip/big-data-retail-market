@@ -83,7 +83,7 @@ function Highlight({ item: p }: { item: Product }) {
               <span>–</span>{" "}
               {money(Math.max(...valid.map((x) => x.price!)), p.currency)}
             </div>
-            <Chart lines={data.series} mode="mini" />
+            <Chart lines={data.series} mode="mini" estimates={false} />
             <div className="between dates">
               <span>{shortDate(points[0].day)}</span>
               <span>{shortDate(points.at(-1)!.day)}</span>
@@ -230,6 +230,7 @@ export default function Catalog() {
   );
   const { data, error } = useApi<Page>("products", {
     business_date: day,
+    include_estimates: "true",
     ...filters,
   });
   const reset = () => go({ market, day }, true);
@@ -367,6 +368,13 @@ export default function Catalog() {
         </Empty>
       ) : (
         <>
+          {data.items.some((p) => p.estimate) && (
+            <p className="estimateNote">
+              Giá có dấu ≈ là trung bình của hai ngày liền kề tại cùng cửa hàng.
+              Chưa có quan sát về giá và tình trạng hàng trong ngày này cho các
+              máy đó.
+            </p>
+          )}
           <div className="cards">
             {data.items.map((x) => (
               <Card key={x.local_product_id} p={x} />

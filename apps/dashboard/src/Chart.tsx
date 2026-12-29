@@ -40,9 +40,11 @@ const colors = [
 export function Chart({
   lines,
   mode = "price",
+  estimates = true,
 }: {
   lines: Line[];
   mode?: "price" | "signal" | "mini";
+  estimates?: boolean;
 }) {
   const el = useRef<HTMLDivElement>(null);
   const { inspect } = useApp();
@@ -94,11 +96,48 @@ export function Chart({
         },
       );
     }
+    // Keep observed segments separate. Each dashed bridge uses the same
+    // legend entry as its store, even when two gaps sit close together.
+    const bridges = traces.flatMap((trace, index) =>
+      !estimates || trace.dashed
+        ? []
+        : trace.line.points.flatMap((p, day) => {
+            if (!p.estimate) return [];
+            const color = colors[index % colors.length];
+            const values = trace.values.map((v, i) =>
+              i === day
+                ? p.estimate!.price
+                : Math.abs(i - day) === 1
+                  ? v
+                  : null,
+            );
+            return [
+              {
+                type: "line",
+                name: trace.name,
+                data: values,
+                silent: true,
+                connectNulls: false,
+                showAllSymbol: true,
+                symbol: "diamond",
+                symbolSize: (_: unknown, point: { dataIndex: number }) =>
+                  point.dataIndex === day ? (mini ? 6 : 11) : 0,
+                itemStyle: {
+                  color: "#fff",
+                  borderColor: color,
+                  borderWidth: 2,
+                },
+                lineStyle: { color, type: "dashed", width: 2 },
+              },
+            ];
+          }),
+    );
     const resize = new ResizeObserver(() => chart.resize());
     resize.observe(el.current);
-    const all = traces.flatMap((t) =>
-      t.values.filter((v): v is number => v !== null),
-    );
+    const all = [
+      ...traces.map((t) => t.values),
+      ...bridges.map((b) => b.data),
+    ].flatMap((values) => values.filter((v): v is number => v !== null));
     const pad = Math.max(
       (Math.max(...all) - Math.min(...all)) * 0.22,
       Math.max(...all) * 0.007,
@@ -116,6 +155,7 @@ export function Chart({
         containLabel: !mini,
       },
       legend: {
+        data: traces.map((t) => t.name),
         show: !mini,
         bottom: 2,
         type: "scroll",
@@ -134,21 +174,31 @@ export function Chart({
           const i = pts[0].dataIndex;
           return [
             dateVN(days[i]),
-            ...pts.map((pt) => {
-              const t = traces[pt.seriesIndex],
-                p = t.line.points[i];
-              return (
-                t.name +
-                "   " +
-                (t.values[i] === null && !t.dashed
-                  ? p.observation_id
-                    ? status[p.availability] === "Còn hàng"
-                      ? "Giá chưa xác minh"
-                      : status[p.availability]
-                    : "Thiếu quan sát"
-                  : money(t.values[i], first.currency))
-              );
-            }),
+            ...pts
+              .filter((pt) => pt.seriesIndex < traces.length)
+              .map((pt) => {
+                const t = traces[pt.seriesIndex],
+                  p = t.line.points[i];
+                if (estimates && p.estimate && !t.dashed) {
+                  const prefix = mode === "signal" ? "Giá" : t.name;
+                  return (
+                    prefix +
+                    " · Ước tính   " +
+                    money(p.estimate.price, t.line.currency)
+                  );
+                }
+                return (
+                  t.name +
+                  "   " +
+                  (t.values[i] === null && !t.dashed
+                    ? p.observation_id
+                      ? status[p.availability] === "Còn hàng"
+                        ? "Giá chưa xác minh"
+                        : status[p.availability]
+                      : "Thiếu quan sát"
+                    : money(t.values[i], t.line.currency))
+                );
+              }),
           ].join("\n");
         },
       },
@@ -182,29 +232,33 @@ export function Chart({
             Number(v.toFixed(2)).toLocaleString("vi-VN"),
         },
       },
-      series: traces.map((t, i) => ({
-        type: "line",
-        name: t.name,
-        data: t.values,
-        connectNulls: false,
-        symbol: "circle",
-        showAllSymbol: true,
-        symbolSize: mini ? 4 : 7,
-        emphasis: { scale: 1.6 },
-        lineStyle: {
-          width: t.dashed ? 2 : mini ? 3 : 2.5,
-          type: t.dashed ? "dashed" : "solid",
-        },
-        areaStyle:
-          i === 0 && (mini || lines.length === 1)
-            ? {
-                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                  { offset: 0, color: "rgba(0,184,143,.38)" },
-                  { offset: 1, color: "rgba(0,184,143,0)" },
-                ]),
-              }
-            : undefined,
-      })),
+      series: [
+        ...traces.map((t, i) => ({
+          type: "line",
+          name: t.name,
+          color: colors[i % colors.length],
+          data: t.values,
+          connectNulls: false,
+          symbol: "circle",
+          showAllSymbol: true,
+          symbolSize: mini ? 4 : 7,
+          emphasis: { scale: 1.6 },
+          lineStyle: {
+            width: t.dashed ? 2 : mini ? 3 : 2.5,
+            type: t.dashed ? "dashed" : "solid",
+          },
+          areaStyle:
+            i === 0 && (mini || lines.length === 1)
+              ? {
+                  color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                    { offset: 0, color: "rgba(0,184,143,.38)" },
+                    { offset: 1, color: "rgba(0,184,143,0)" },
+                  ]),
+                }
+              : undefined,
+        })),
+        ...bridges,
+      ],
     });
     chart.on("click", (e) => {
       const point = traces[e.seriesIndex ?? 0]?.line.points[e.dataIndex];
@@ -214,12 +268,16 @@ export function Chart({
       resize.disconnect();
       chart.dispose();
     };
-  }, [lines, inspect, mini, mode]);
+  }, [lines, inspect, mini, mode, estimates]);
   return (
     <div
       ref={el}
       role="img"
-      aria-label="Biểu đồ giá theo ngày, khoảng đứt là ngày thiếu giá hợp lệ"
+      aria-label={
+        estimates
+          ? "Biểu đồ giá theo ngày. Hình thoi và nét đứt trên đường giá là ước tính."
+          : "Giá theo quan sát thực tế, khoảng đứt là ngày thiếu giá hợp lệ"
+      }
       className={mini ? "mini" : "chart"}
     />
   );
